@@ -206,30 +206,24 @@
     .legend-color{ width:12px; height:12px; border-radius:3px; }
     /* Matches */
     .match-card{
-      background:var(--card-bg); border-radius:8px; margin-bottom:.5rem; padding:1rem;
-      box-shadow:var(--shadow); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-      gap:1rem; transition:transform .2s, box-shadow .2s;
+      background:var(--card-bg); border-radius:8px; margin-bottom:.5rem; padding:.9rem 1rem;
+      box-shadow:var(--shadow); display:flex; flex-direction:column; gap:.3rem;
+      transition:transform .2s, box-shadow .2s;
     }
     .match-card:hover{ transform:translateY(-2px); box-shadow:var(--shadow-hover); }
-    .match-teams{
-      display:flex; flex-direction:column; gap:.3rem; flex:1; min-width:120px;
+    .match-line{ display:flex; align-items:center; gap:.55rem; width:100%; }
+    .match-team{ display:flex; align-items:center; gap:.5rem; min-width:0; flex:1; }
+    .match-team.home{ justify-content:flex-end; }
+    .match-team.away{ justify-content:flex-start; }
+    .match-team img{ width:24px; height:24px; object-fit:contain; flex:none; }
+    .match-team span{ font-size:.92rem; font-weight:500; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .match-goals{
+      font-size:1.5rem; font-weight:700; color:var(--highlight); font-variant-numeric:tabular-nums;
+      min-width:1.1ch; text-align:center; flex:none;
     }
-    .team-row{
-      display:flex; align-items:center; gap:.5rem; width:100%;
-    }
-    .team-row.home{ flex-direction:row; }
-    .team-row.away{ flex-direction:row-reverse; }
-    .team-row img{ width:24px; height:24px; object-fit:contain; }
-    .team-row span{ font-size:.92rem; font-weight:500; min-width:0; flex:1; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .team-row.away span{ text-align:left; }
-    .match-result{
-      display:flex; align-items:center; justify-content:center; gap:.6rem; min-width:80px; text-align:center;
-    }
-    .result-score{
-      font-size:1.6rem; font-weight:700; color:var(--highlight); letter-spacing:1px;
-    }
-    .result-status{
-      font-size:.7rem; color:var(--text-secondary); text-transform:uppercase; letter-spacing:.5px; margin-top:.1rem;
+    .match-colon{ font-size:1.3rem; font-weight:700; color:var(--text-secondary); flex:none; }
+    .match-status{
+      font-size:.7rem; color:var(--text-secondary); text-transform:uppercase; letter-spacing:.5px; text-align:center;
     }
     .result-time{ font-size:.82rem; color:#888; min-width:35px; text-align:right; }
     .match-time{ font-size:.82rem; color:#888; margin-top:.2rem; }
@@ -243,8 +237,10 @@
     @media (max-width:640px){
       body{padding:1rem;} h2{font-size:1.4rem;} .controls{gap:.8rem;}
       label,select,th,td,.info,.legend-item{font-size:.85rem;} th,td{padding:.6rem .35rem;}
-      .match-card{ flex-direction:row; align-items:flex-start; }
-      .match-result{ flex-direction:column; gap:.1rem; margin:.2rem 0; }
+      .match-card{ padding:.7rem .8rem; }
+      .match-team span{ font-size:.85rem; }
+      .match-team img{ width:20px; height:20px; }
+      .match-goals{ font-size:1.25rem; }
     }
     @media (max-width:440px){
       th:nth-child(2),td:nth-child(2){width:30%;padding-left:.5rem;} .legend-items{gap:.8rem;}
@@ -760,22 +756,20 @@ let isAutoRefreshActive = false;
             let statusHtml = '';
             
             if (isFinished) {
-              scoreHtml = `<div class="result-score">${homeGoals}:${awayGoals}</div>`;
-              statusHtml = `<div class="result-status">beendet</div>`;
+              scoreHtml = `<div class="match-goals">${homeGoals}</div><div class="match-colon">:</div><div class="match-goals">${awayGoals}</div>`;
+              statusHtml = `<div class="match-status">beendet</div>`;
             } else {
-              scoreHtml = `<div class="result-score">‑:‑</div>`;
-              statusHtml = `<div class="result-status">${startTime}</div>`;
+              scoreHtml = `<div class="match-goals">‑</div><div class="match-colon">:</div><div class="match-goals">‑</div>`;
+              statusHtml = `<div class="match-status">${startTime}</div>`;
             }
             
             card.innerHTML = `
-              <div class="match-teams">
-                <div class="team-row home"><div><img src="${homeLogo}" alt="" loading="lazy"></div><span>${homeName}</span></div>
-                <div class="team-row away"><div><img src="${awayLogo}" alt="" loading="lazy"></div><span>${awayName}</span></div>
-              </div>
-              <div class="match-result">
+              <div class="match-line">
+                <div class="match-team home"><span>${homeName}</span><img src="${homeLogo}" alt="" loading="lazy"></div>
                 ${scoreHtml}
-                ${statusHtml}
+                <div class="match-team away"><img src="${awayLogo}" alt="" loading="lazy"><span>${awayName}</span></div>
               </div>
+              ${statusHtml}
             `;
             container.appendChild(card);
             card.style.cursor = 'pointer';
