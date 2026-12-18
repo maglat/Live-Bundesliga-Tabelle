@@ -1,6 +1,6 @@
 # ⚽ Bundesliga & Europapokal – Live-Tabelle
 
-Live-Tabellen, Partien und Torschützen aus Bundesliga und Europapokal.
+Live-Tabellen, Partien, Live-Scores, Aufstellungen, Karten und Statistiken aus Bundesliga und Europapokal.
 
 ## 🚀 Live ansehen
 
@@ -9,14 +9,16 @@ Live-Tabellen, Partien und Torschützen aus Bundesliga und Europapokal.
 ## ✨ Features
 
 - **Wettbewerbe**: 1. Bundesliga, 2. Bundesliga, 3. Liga, Champions League, Europa League, Conference League, Nations League
+- **Heute-Strip**: zeigt beim Öffnen sofort alle Partien des Tages mit Live-Score und Spielminute; Tippen öffnet die Live-Details. Ligen mit Spielen heute tragen ein Badge im Liga-Dropdown.
+- **Moderne Liga-Auswahl**: eigenes Dropdown mit Ligalogos, Heute-Badges und Animation
 - **Tabelle**: Spieltag, Punkte, Tore, Tordifferenz und farbige Qualifikationszonen je nach Wettbewerb
-- **Partien**: Spieltage per Wischen oder Pfeiltasten wechseln; Heim- und Auswärtsteam stehen nebeneinander mit Torzahl direkt daneben
-- **Spiel-Details**: Tippen auf eine Partie zeigt Ergebnis, Halbzeitstand und alle Torschützen mit Team-Logo
-- **Team-Details**: Tippen auf eine Tabellenzeile zeigt Saison-Statistik (Siege, Unentschieden, Niederlagen, Siegquote, Tore pro Spiel)
-- **Live-Aktualisierung**: manuell oder automatisch alle 60 Sekunden (nur bei sichtbarem Tab)
+- **Partien**: Spieltage per Wischen oder Pfeiltasten wechseln; jede Partie zeigt Datum, Uhrzeit und Live-Status
+- **Match-Details**: Übersicht mit Toren, Gelben/Roten Karten und Auswechslungen; Aufstellung mit Startelf, Formation und Bank; Statistik mit Ballbesitz, Schüssen, Ecken, Fouls, Passquote u. a.
+- **Team-Details**: Tippen auf eine Tabellenzeile zeigt Saison-Statistik
+- **Live-Aktualisierung**: automatisch alle 60 Sekunden (nur bei sichtbarem Tab) oder manuell
 - **Dark Mode**: automatisch über die Systemeinstellung
 - **Deep-Links**: `#liga=ucl&saison=2026&spieltag=5&tab=partien`
-- **Robuste Datenabfrage**: Timeout, Retry mit Backoff und Cache pro Spieltag
+- **Responsive**: optimiert für iPhone, iPad und Desktop
 
 ## 📝 License
 
