@@ -1235,7 +1235,7 @@ function showTeamPopup(team,pos){
     });
   }
 }
-function closeTeamPopup(){ document.getElementById('teamPopup').classList.remove('active'); document.body.style.overflow=''; }
+function closeTeamPopup(){ resetPopupDragStyles(document.getElementById('teamPopup')); document.getElementById('teamPopup').classList.remove('active'); document.body.style.overflow=''; }
 
 // ---------- Matches ----------
 function findTodayEventForMatch(match){
@@ -1350,12 +1350,62 @@ function setDetailTab(name){
   document.getElementById('detail-'+name).classList.add('active');
 }
 document.querySelectorAll('.detail-tab').forEach(b=>b.addEventListener('click',()=>setDetailTab(b.dataset.dtab)));
-function openDetailPopup(){ detailPopup.classList.add('active'); document.body.style.overflow='hidden'; }
-function closeDetailPopup(){ detailPopup.classList.remove('active'); document.body.style.overflow=''; }
+function resetPopupDragStyles(overlay){
+  const content=overlay?.querySelector('.popup-content');
+  if(content){ content.style.transform=''; content.style.transition=''; }
+  if(overlay) overlay.style.opacity='';
+}
+function enableSwipeDownClose(popupId){
+  const overlay=document.getElementById(popupId);
+  const content=overlay?.querySelector('.popup-content');
+  if(!content) return;
+  let startX=0,startY=0,startTime=0,dragging=false;
+  content.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1 || content.scrollTop>0){ dragging=false; return; }
+    const t=e.touches[0];
+    startX=t.clientX; startY=t.clientY; startTime=Date.now(); dragging=true;
+    content.style.transition='none';
+  },{passive:true});
+  content.addEventListener('touchmove',e=>{
+    if(!dragging) return;
+    const t=e.touches[0];
+    const dx=t.clientX-startX;
+    const dy=t.clientY-startY;
+    if(content.scrollTop>0 || dy<=0){ content.style.transform=''; overlay.style.opacity=''; return; }
+    if(Math.abs(dx)>Math.abs(dy)*1.2){ dragging=false; content.style.transform=''; overlay.style.opacity=''; return; }
+    if(dy>6){
+      e.preventDefault();
+      content.style.transform=`translateY(${dy}px)`;
+      overlay.style.opacity=String(Math.max(.35,1-dy/420));
+    }
+  },{passive:false});
+  const finish=e=>{
+    if(!dragging) return;
+    dragging=false;
+    const t=e.changedTouches&&e.changedTouches[0];
+    const dy=t?t.clientY-startY:0;
+    const dt=Math.max(1,Date.now()-startTime);
+    const velocity=dy/dt;
+    content.style.transition='';
+    if(dy>90 || velocity>0.55){
+      resetPopupDragStyles(overlay);
+      if(popupId==='detailPopup') closeDetailPopup(); else closeTeamPopup();
+    }else{
+      content.style.transform='';
+      overlay.style.opacity='';
+    }
+  };
+  content.addEventListener('touchend',finish,{passive:true});
+  content.addEventListener('touchcancel',finish,{passive:true});
+}
+function openDetailPopup(){ resetPopupDragStyles(detailPopup); detailPopup.classList.add('active'); document.body.style.overflow='hidden'; }
+function closeDetailPopup(){ resetPopupDragStyles(detailPopup); detailPopup.classList.remove('active'); document.body.style.overflow=''; }
 document.getElementById('detailPopupClose').addEventListener('click',closeDetailPopup);
 detailPopup.addEventListener('click',e=>{ if(e.target===detailPopup) closeDetailPopup(); });
 document.getElementById('teamPopupClose').addEventListener('click',closeTeamPopup);
 document.getElementById('teamPopup').addEventListener('click',e=>{ if(e.target.id==='teamPopup') closeTeamPopup(); });
+enableSwipeDownClose('detailPopup');
+enableSwipeDownClose('teamPopup');
 
 function renderDetailHero({leagueKey,homeName,awayName,homeLogo,awayLogo,scoreHtml,statusInfo,dateStr}){
   const lg=LEAGUES.find(l=>l.key===leagueKey)||LEAGUES[0];
