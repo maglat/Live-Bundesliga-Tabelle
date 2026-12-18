@@ -8,6 +8,7 @@ Live-Tabellen, Partien, Live-Scores, Aufstellungen, Karten und Statistiken aus B
 
 ## ✨ Features
 
+- **Header**: modernes Sport-Dashboard mit dynamischer Liga-Farbe, Ligawasserzeichen und Glas-Toolbar
 - **Wettbewerbe**: 1. Bundesliga, 2. Bundesliga, 3. Liga, Champions League, Europa League, Conference League, Nations League
 - **Heute-Strip**: zeigt beim Öffnen sofort alle Partien des Tages mit Live-Score und Spielminute; Tippen öffnet die Live-Details. Ligen mit Spielen heute tragen ein Badge im Liga-Dropdown.
 - **Moderne Liga-Auswahl**: eigenes Dropdown mit Ligalogos, Heute-Badges und Animation
