@@ -13,7 +13,8 @@ Live-Tabellen, Partien, Live-Scores, Aufstellungen, Karten und Statistiken aus B
 - **Heute-Strip**: zeigt beim Öffnen sofort alle Partien des Tages mit Live-Score und Spielminute; Tippen öffnet die Live-Details. Ligen mit Spielen heute tragen ein Badge im Liga-Dropdown.
 - **Moderne Liga-Auswahl**: eigenes Dropdown mit Ligalogos, Heute-Badges und Animation
 - **Tabelle**: Spieltag, Punkte, Tore, Tordifferenz und farbige Qualifikationszonen je nach Wettbewerb
-- **Partien**: Spieltage per Wischen oder Pfeiltasten wechseln; jede Partie zeigt Datum, Uhrzeit und Live-Status
+- **Tab-Wechsel per Wischen**: In der Tabelle nach links wischen öffnet die Partien, in den Partien nach rechts wischen führt zurück zur Tabelle
+- **Partien**: Spieltage per Wischen nach links oder Pfeiltasten wechseln; jede Partie zeigt Datum, Uhrzeit und Live-Status
 - **Match-Details**: Übersicht mit Toren, Gelben/Roten Karten und Auswechslungen; Aufstellung mit Startelf, Formation und Bank; Statistik mit Ballbesitz, Schüssen, Ecken, Fouls, Passquote u. a.
 - **Team-Details**: Tippen auf eine Tabellenzeile öffnet ein Team-Popup mit Teamfarbe, Punkte/Spiel, Siegquote, Tordifferenz, Toren/Gegentoren, Zu-Null-Spielen, größtem Sieg/Niederlage, Punkteverlauf-Chart, Heim-/Auswärts-Bilanz, letzten 5 Spielen (klickbar), nächster Partie und Top-Torschützen
 - **Live-Aktualisierung**: automatisch alle 60 Sekunden (nur bei sichtbarem Tab) oder manuell

@@ -216,6 +216,10 @@ img{max-width:100%;}
 .tab-btn.active{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.35);}
 .view-section{display:none;}
 .view-section.active{display:block;}
+.view-slide-left{animation:viewSlideLeft .26s cubic-bezier(.22,.61,.36,1);}
+.view-slide-right{animation:viewSlideRight .26s cubic-bezier(.22,.61,.36,1);}
+@keyframes viewSlideLeft{from{transform:translateX(28px);opacity:.25}to{transform:none;opacity:1}}
+@keyframes viewSlideRight{from{transform:translateX(-28px);opacity:.25}to{transform:none;opacity:1}}
 .info{display:flex;align-items:center;gap:.45rem;font-size:.82rem;color:var(--muted);margin:.2rem .1rem .6rem;}
 .info span{font-weight:800;color:var(--text);}
 .loader{display:flex;align-items:center;justify-content:center;gap:.55rem;color:var(--muted);font-size:.88rem;padding:2rem;}
@@ -1379,21 +1383,47 @@ matchesContainer.addEventListener('touchstart',e=>{ const t=e.changedTouches[0];
 matchesContainer.addEventListener('touchend',e=>{
   const t=e.changedTouches[0];
   const dx=t.clientX-touchStartX, dy=t.clientY-touchStartY;
-  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) stepMatchday(dx<0?1:-1);
+  if(dx<-60 && Math.abs(dx)>Math.abs(dy)*1.5) stepMatchday(1);
 },{passive:true});
 
 // ---------- Tabs ----------
-function switchTab(tab){
+function switchTab(tab,direction){
   state.tab=tab;
-  document.querySelectorAll('.view-section').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.view-section').forEach(el=>el.classList.remove('active','view-slide-left','view-slide-right'));
   document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
-  document.getElementById('view-'+(tab==='table'?'table':'matches')).classList.add('active');
+  const view=document.getElementById('view-'+(tab==='table'?'table':'matches'));
+  view.classList.add('active');
+  if(direction){
+    void view.offsetWidth;
+    view.classList.add(direction==='left'?'view-slide-left':'view-slide-right');
+  }
   document.getElementById('tab-'+(tab==='table'?'table':'matches')).classList.add('active');
   if(tab==='matches') renderMatches();
   writeHash();
 }
 document.getElementById('tab-table').addEventListener('click',()=>switchTab('table'));
 document.getElementById('tab-matches').addEventListener('click',()=>switchTab('matches'));
+(function enableTabSwipe(){
+  const table=document.getElementById('view-table');
+  const matches=document.getElementById('view-matches');
+  let sx=0,sy=0,active=false;
+  const start=e=>{
+    if(e.touches.length!==1){ active=false; return; }
+    const t=e.touches[0]; sx=t.clientX; sy=t.clientY; active=true;
+  };
+  const end=e=>{
+    if(!active) return; active=false;
+    const t=e.changedTouches[0];
+    const dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)<70 || Math.abs(dx)<Math.abs(dy)*1.5) return;
+    if(state.tab==='table' && dx<0) switchTab('matches','left');
+    else if(state.tab==='matches' && dx>0) switchTab('table','right');
+  };
+  [table,matches].forEach(el=>{
+    el.addEventListener('touchstart',start,{passive:true});
+    el.addEventListener('touchend',end,{passive:true});
+  });
+})();
 
 // ---------- Detail popup ----------
 function setDetailTab(name){
