@@ -373,21 +373,57 @@ th.num{text-align:right;}
 .stat-bar .bar-away{background:var(--accent2);transition:width .5s ease;}
 
 /* Team popup */
-.team-header{padding:1.4rem 1rem 1rem;background:linear-gradient(135deg,#1e3a8a,#312e81);color:#fff;text-align:center;}
-.team-header-logo{width:62px;height:62px;object-fit:contain;margin:0 auto .6rem;background:#fff;border-radius:50%;padding:.45rem;}
-.team-header-name{font-size:1.15rem;font-weight:800;}
-.team-header-badges{display:flex;justify-content:center;gap:.4rem;margin-top:.45rem;}
-.team-badge{font-size:.65rem;background:rgba(255,255,255,.2);padding:.2rem .5rem;border-radius:10px;font-weight:800;}
-.team-stats-content{padding:1rem 1.1rem 1.2rem;}
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem;margin-bottom:.8rem;}
-.stat-card{background:var(--hover);padding:.65rem;border-radius:12px;text-align:center;}
-.stat-card-icon{font-size:1.2rem;display:block;}
-.stat-card-value{font-size:1.1rem;font-weight:800;color:var(--accent);}
-.stat-card-label{font-size:.68rem;color:var(--muted);font-weight:600;}
-.stat-row-line{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.82rem;}
-.stat-row-line:last-child{border-bottom:none;}
-.stat-row-line .label{color:var(--muted);}
-.stat-row-line .value{font-weight:800;color:var(--accent);}
+#teamPopup .popup-content{width:min(720px,100%);}
+.tp-hero{padding:1.25rem 1.2rem .95rem;color:#fff;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#1e3a8a,#312e81);transition:background .4s ease;}
+.tp-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.16),rgba(0,0,0,.34));pointer-events:none;}
+.tp-hero>*{position:relative;z-index:1;}
+.tp-league{display:flex;align-items:center;justify-content:center;gap:.4rem;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;opacity:.9;}
+.tp-logo-wrap{width:84px;height:84px;margin:.65rem auto .45rem;border-radius:24px;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;padding:.65rem;box-shadow:0 12px 30px rgba(0,0,0,.3);}
+.tp-logo-wrap img{width:100%;height:100%;object-fit:contain;}
+.tp-name{margin:0;font-size:1.3rem;font-weight:800;line-height:1.15;}
+.tp-badges{display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;margin-top:.5rem;}
+.tp-badge{font-size:.66rem;font-weight:800;padding:.22rem .55rem;border-radius:20px;background:rgba(255,255,255,.18);color:#fff;}
+.tp-badge.points{background:#facc15;color:#1f2937;}
+.tp-body{padding:.85rem .95rem 1.2rem;}
+.tp-section-title{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.55px;color:var(--muted);margin:.9rem .1rem .45rem;}
+.tp-quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;}
+.tp-quick-card{background:var(--hover);border:1px solid var(--border);border-radius:14px;padding:.6rem .35rem;text-align:center;}
+.tp-quick-icon{font-size:.95rem;display:block;margin-bottom:.1rem;}
+.tp-quick-value{font-size:1.1rem;font-weight:800;color:var(--accent);line-height:1.1;}
+.tp-quick-label{font-size:.6rem;color:var(--muted);font-weight:700;margin-top:.12rem;}
+.tp-card{background:var(--hover);border:1px solid var(--border);border-radius:16px;padding:.7rem .75rem;}
+.tp-kv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.35rem .85rem;}
+.tp-kv{display:flex;justify-content:space-between;gap:.4rem;font-size:.76rem;padding:.22rem 0;}
+.tp-kv .k{color:var(--muted);font-weight:600;}
+.tp-kv .v{font-weight:800;color:var(--text);white-space:nowrap;}
+.tp-chart svg{width:100%;height:auto;display:block;}
+.tp-chart-legend{display:flex;justify-content:space-between;font-size:.62rem;color:var(--muted);font-weight:700;margin-top:.25rem;}
+.tp-split-table{width:100%;border-collapse:collapse;font-size:.76rem;}
+.tp-split-table th{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;text-align:right;padding:.2rem .3rem;}
+.tp-split-table th:first-child{text-align:left;}
+.tp-split-table td{padding:.34rem .3rem;text-align:right;border-top:1px solid var(--border);font-weight:600;}
+.tp-split-table td:first-child{text-align:left;font-weight:800;}
+.tp-form-row{display:flex;align-items:center;gap:.45rem;padding:.42rem .5rem;border-radius:10px;background:var(--hover);margin-bottom:.28rem;cursor:pointer;transition:background .15s;}
+.tp-form-row:hover{background:var(--border);}
+.tp-form-pill{width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:.64rem;font-weight:800;color:#fff;flex:none;}
+.tp-form-pill.W{background:#16a34a;} .tp-form-pill.D{background:#f59e0b;} .tp-form-pill.L{background:#ef4444;}
+.tp-form-row img{width:20px;height:20px;object-fit:contain;flex:none;}
+.tp-form-opp{flex:1;min-width:0;font-size:.76rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tp-form-score{font-size:.76rem;font-weight:800;color:var(--accent);flex:none;}
+.tp-form-date{font-size:.6rem;color:var(--muted);flex:none;}
+.tp-next{display:flex;align-items:center;gap:.6rem;}
+.tp-next img{width:32px;height:32px;object-fit:contain;flex:none;}
+.tp-next-info{flex:1;min-width:0;}
+.tp-next-opp{font-size:.82rem;font-weight:800;}
+.tp-next-date{font-size:.66rem;color:var(--muted);font-weight:600;}
+.tp-next-badge{font-size:.6rem;font-weight:800;padding:.2rem .5rem;border-radius:20px;background:var(--accent);color:#fff;flex:none;}
+.tp-scorer-row{display:flex;align-items:center;gap:.45rem;margin-bottom:.35rem;}
+.tp-scorer-rank{width:18px;font-size:.68rem;font-weight:800;color:var(--muted);flex:none;}
+.tp-scorer-name{font-size:.76rem;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tp-scorer-bar-wrap{width:80px;height:6px;border-radius:4px;background:var(--border);flex:none;overflow:hidden;}
+.tp-scorer-bar{height:100%;border-radius:4px;background:var(--accent);}
+.tp-scorer-goals{font-size:.7rem;font-weight:800;color:var(--accent);width:24px;text-align:right;flex:none;}
+.tp-empty{font-size:.76rem;color:var(--muted);text-align:center;padding:.7rem;}
 
 @media (max-width:640px){
   body{padding:.75rem .7rem 2rem;}
@@ -419,6 +455,13 @@ th.num{text-align:right;}
   .detail-body{padding:.75rem .8rem 1.1rem;}
   .lineup-list{grid-template-columns:1fr;}
   .stat-grid{grid-template-columns:1fr;}
+  .tp-hero{padding:1rem .9rem .85rem;}
+  .tp-logo-wrap{width:70px;height:70px;}
+  .tp-name{font-size:1.1rem;}
+  .tp-quick-grid{grid-template-columns:repeat(2,1fr);}
+  .tp-kv-grid{grid-template-columns:1fr;}
+  .tp-form-date{display:none;}
+  .tp-scorer-bar-wrap{width:50px;}
 }
 @media (min-width:700px){
   .today-scroll{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));overflow:visible;}
@@ -559,24 +602,7 @@ th.num{text-align:right;}
 <div class="popup-overlay" id="teamPopup">
   <div class="popup-content">
     <button class="popup-close" id="teamPopupClose" type="button" aria-label="Schließen">×</button>
-    <div class="team-header">
-      <img id="teamPopupLogo" class="team-header-logo" src="" alt="">
-      <div id="teamPopupName" class="team-header-name"></div>
-      <div id="teamPopupBadges" class="team-header-badges"></div>
-    </div>
-    <div class="team-stats-content">
-      <div class="stat-grid">
-        <div class="stat-card"><span class="stat-card-icon">✅</span><div id="teamStatWins" class="stat-card-value">-</div><div class="stat-card-label">Siege</div></div>
-        <div class="stat-card"><span class="stat-card-icon">🤝</span><div id="teamStatDraws" class="stat-card-value">-</div><div class="stat-card-label">Unentschieden</div></div>
-        <div class="stat-card"><span class="stat-card-icon">⛔</span><div id="teamStatLosses" class="stat-card-value">-</div><div class="stat-card-label">Niederlagen</div></div>
-        <div class="stat-card"><span class="stat-card-icon">💪</span><div id="teamStatWinRate" class="stat-card-value">-</div><div class="stat-card-label">Siegquote</div></div>
-      </div>
-      <div class="stat-row-line"><span class="label">⚽ Tore pro Spiel</span><span class="value" id="teamStatGoalsPerGame">-</span></div>
-      <div class="stat-row-line"><span class="label">🛡️ Gegentore pro Spiel</span><span class="value" id="teamStatConcededPerGame">-</span></div>
-      <div class="stat-row-line"><span class="label">🟢 Eigene Tore</span><span class="value" id="teamStatGoals">-</span></div>
-      <div class="stat-row-line"><span class="label">🔴 Gegentore</span><span class="value" id="teamStatConceded">-</span></div>
-      <div class="stat-row-line"><span class="label">⚖️ Tordifferenz</span><span class="value" id="teamStatGoalDiff">-</span></div>
-    </div>
+    <div id="teamPopupBody"></div>
   </div>
 </div>
 
@@ -720,19 +746,28 @@ async function fetchEspnSummary(slug, eventId){
   return data;
 }
 async function fetchEspnTeamLogos(slug, season){
-  const key=`espnteams:${slug}:${season}`;
+  const key=`espnteams:v2:${slug}:${season}`;
   const c=cacheGet(key,600000);
   if(c) return c;
   const data=await fetchJSON(`https://site.web.api.espn.com/apis/v2/sports/soccer/${slug}/standings?season=${season}`);
   const map={};
   (data.children||[]).forEach(ch=>{
     ((ch.standings||{}).entries||[]).forEach(e=>{
-      const logo=e.team?.logos?.[0]?.href;
-      if(logo) map[e.team.displayName]=logo;
+      const logo=e.team?.logos?.[0]?.href||'';
+      if(e.team?.displayName) map[e.team.displayName]={id:e.team.id||null, logo};
     });
   });
   cacheSet(key,map);
   return map;
+}
+async function fetchEspnTeamMeta(slug, teamId){
+  const key=`espnteam:${slug}:${teamId}`;
+  const c=cacheGet(key,300000);
+  if(c) return c;
+  const data=await fetchJSON(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${slug}/teams/${teamId}`);
+  const meta={color:data.team?.color||null, standingSummary:data.team?.standingSummary||null};
+  cacheSet(key,meta);
+  return meta;
 }
 
 // ---------- Team name matching ----------
@@ -771,12 +806,19 @@ function teamsMatch(a,b){
   const inter=[...ta].filter(x=>tb.has(x)).length;
   return inter>=Math.min(ta.size,tb.size) && inter>=1;
 }
-function espnLogoForTeam(name){
+function espnTeamInfoForTeam(name){
   const map=state.espnTeamLogos||{};
-  for(const [espnName,logo] of Object.entries(map)){
-    if(teamsMatch(name,espnName)) return logo;
+  for(const [espnName,v] of Object.entries(map)){
+    if(teamsMatch(name,espnName)){
+      if(typeof v==='string') return {id:null, logo:v};
+      return v;
+    }
   }
   return null;
+}
+function espnLogoForTeam(name){
+  const info=espnTeamInfoForTeam(name);
+  return info?.logo||null;
 }
 
 // ---------- League dropdown ----------
@@ -954,22 +996,246 @@ function renderTable(){
   });
   renderLegend();
 }
-function showTeamPopup(team,pos){
-  document.getElementById('teamPopupLogo').src=team.teamIconUrl||'';
-  document.getElementById('teamPopupName').textContent=team.teamName;
-  document.getElementById('teamPopupBadges').innerHTML=`<span class="team-badge">Platz ${pos}</span><span class="team-badge">${team.points} Pkt.</span>`;
-  document.getElementById('teamStatWins').textContent=team.won;
-  document.getElementById('teamStatDraws').textContent=team.draw;
-  document.getElementById('teamStatLosses').textContent=team.lost;
-  document.getElementById('teamStatWinRate').textContent=team.matches?fmt(team.won/team.matches*100,0)+' %':'‑';
-  document.getElementById('teamStatGoalsPerGame').textContent=team.matches?fmt(team.goals/team.matches):'‑';
-  document.getElementById('teamStatConcededPerGame').textContent=team.matches?fmt(team.opponentGoals/team.matches):'‑';
-  document.getElementById('teamStatGoals').textContent=team.goals;
-  document.getElementById('teamStatConceded').textContent=team.opponentGoals;
-  document.getElementById('teamStatGoalDiff').textContent=(team.goalDiff>0?'+':'')+team.goalDiff;
-  document.getElementById('teamPopup').classList.add('active');
+function shadeColor(color, percent){
+  if(!color) return null;
+  let hex=String(color).replace('#','');
+  if(hex.length===3) hex=hex.split('').map(c=>c+c).join('');
+  const num=parseInt(hex,16);
+  if(isNaN(num)) return null;
+  let r=(num>>16)&255,g=(num>>8)&255,b=num&255;
+  r=Math.max(0,Math.min(255,Math.round(r*(100+percent)/100)));
+  g=Math.max(0,Math.min(255,Math.round(g*(100+percent)/100)));
+  b=Math.max(0,Math.min(255,Math.round(b*(100+percent)/100)));
+  return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
 }
-function closeTeamPopup(){ document.getElementById('teamPopup').classList.remove('active'); }
+function teamHeroGradient(color, fallback){
+  if(!color) return fallback;
+  const c='#'+String(color).replace('#','');
+  return `linear-gradient(135deg, ${c}, ${shadeColor(c,-55)||'#0f172a'} 55%, ${shadeColor(c,-75)||'#020617'})`;
+}
+function colorFromLogo(url){
+  return new Promise(resolve=>{
+    if(!url){ resolve(null); return; }
+    const img=new Image();
+    img.crossOrigin='anonymous';
+    img.onload=()=>{
+      try{
+        const size=32;
+        const canvas=document.createElement('canvas');
+        canvas.width=size; canvas.height=size;
+        const ctx=canvas.getContext('2d');
+        ctx.drawImage(img,0,0,size,size);
+        const data=ctx.getImageData(0,0,size,size).data;
+        let r=0,g=0,b=0,n=0;
+        for(let i=0;i<data.length;i+=4){
+          if(data[i+3]<128) continue;
+          const rr=data[i],gg=data[i+1],bb=data[i+2];
+          const max=Math.max(rr,gg,bb), min=Math.min(rr,gg,bb);
+          if(max-min<28) continue;
+          if(max>245 && min>225) continue;
+          r+=rr; g+=gg; b+=bb; n++;
+        }
+        if(!n){ resolve(null); return; }
+        r=Math.round(r/n); g=Math.round(g/n); b=Math.round(b/n);
+        resolve('#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1));
+      }catch(e){ resolve(null); }
+    };
+    img.onerror=()=>resolve(null);
+    img.src=url;
+  });
+}
+function computeTeamSeason(team){
+  const teamId=team.teamId;
+  const all=(state.matches||[]).filter(m=>m.team1?.teamId===teamId || m.team2?.teamId===teamId);
+  const finished=[];
+  all.forEach(m=>{
+    if(!m.matchIsFinished) return;
+    const ft=m.matchResults?.find(r=>r.resultTypeID===2);
+    if(!ft) return;
+    const isHome=m.team1?.teamId===teamId;
+    const tg=isHome?ft.pointsTeam1:ft.pointsTeam2;
+    const og=isHome?ft.pointsTeam2:ft.pointsTeam1;
+    const opp=isHome?m.team2:m.team1;
+    const res=tg>og?'W':tg===og?'D':'L';
+    finished.push({match:m,tg,og,isHome,opp,res,diff:tg-og});
+  });
+  finished.sort((a,b)=>new Date(a.match.matchDateTime)-new Date(b.match.matchDateTime));
+  const upcoming=all.filter(m=>!m.matchIsFinished && new Date(m.matchDateTime)>new Date())
+    .sort((a,b)=>new Date(a.matchDateTime)-new Date(b.matchDateTime));
+
+  const totals={played:finished.length,wins:0,draws:0,losses:0,gf:0,ga:0,points:0};
+  let cleanSheets=0,failedToScore=0,bestWin=null,bestLoss=null;
+  finished.forEach(r=>{
+    totals.gf+=r.tg; totals.ga+=r.og;
+    if(r.res==='W'){ totals.wins++; totals.points+=3; }
+    else if(r.res==='D'){ totals.draws++; totals.points+=1; }
+    else totals.losses++;
+    if(r.og===0) cleanSheets++;
+    if(r.tg===0) failedToScore++;
+    if(r.diff>0 && (!bestWin || r.diff>bestWin.diff)) bestWin=r;
+    if(r.diff<0 && (!bestLoss || r.diff<bestLoss.diff)) bestLoss=r;
+  });
+  const split=list=>{
+    const s={played:list.length,wins:0,draws:0,losses:0,gf:0,ga:0,points:0};
+    list.forEach(r=>{
+      s.gf+=r.tg; s.ga+=r.og;
+      if(r.res==='W'){ s.wins++; s.points+=3; }
+      else if(r.res==='D'){ s.draws++; s.points+=1; }
+      else s.losses++;
+    });
+    return s;
+  };
+  const homeSplit=split(finished.filter(r=>r.isHome));
+  const awaySplit=split(finished.filter(r=>!r.isHome));
+  const last5=finished.slice(-5).reverse();
+  let streakType=null,streakCount=0;
+  for(const r of finished.slice().reverse()){
+    if(!streakType){ streakType=r.res; streakCount=1; }
+    else if(r.res===streakType){ streakCount++; }
+    else break;
+  }
+  const progression=[0];
+  let cum=0;
+  finished.forEach(r=>{ cum+=r.res==='W'?3:(r.res==='D'?1:0); progression.push(cum); });
+  const scorers={};
+  finished.forEach(r=>{
+    (r.match.goals||[]).forEach(g=>{
+      if(g.scoringTeamId===teamId && g.goalGetterName){
+        scorers[g.goalGetterName]=(scorers[g.goalGetterName]||0)+1;
+      }
+    });
+  });
+  const topScorers=Object.entries(scorers).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  return {finished,upcoming,totals,homeSplit,awaySplit,cleanSheets,failedToScore,bestWin,bestLoss,last5,streakType,streakCount,progression,topScorers};
+}
+function pointsChartSvg(prog){
+  const w=320,h=90,padX=8,padY=10;
+  const max=Math.max(...prog,3);
+  const stepX=(w-padX*2)/(prog.length-1||1);
+  const pts=prog.map((p,i)=>[padX+i*stepX,h-padY-(p/max)*(h-padY*2)]);
+  const line=pts.map((p,i)=>`${i?'L':'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+  const area=`${line} L${pts[pts.length-1][0].toFixed(1)} ${h-padY} L${pts[0][0].toFixed(1)} ${h-padY} Z`;
+  const last=pts[pts.length-1];
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="tpGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60a5fa" stop-opacity=".38"/><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/></linearGradient></defs>
+    <line x1="${padX}" y1="${h-padY}" x2="${w-padX}" y2="${h-padY}" stroke="var(--border)" stroke-width="1"/>
+    <line x1="${padX}" y1="${padY}" x2="${w-padX}" y2="${padY}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4"/>
+    <path d="${area}" fill="url(#tpGrad)"/>
+    <path d="${line}" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.2" fill="#60a5fa"/>
+  </svg>`;
+}
+function showTeamPopup(team,pos){
+  const lg=LEAGUES.find(l=>l.key===state.league)||LEAGUES[0];
+  const logo=espnLogoForTeam(team.teamName)||team.teamIconUrl||'';
+  const season=computeTeamSeason(team);
+  const played=season.totals.played||team.matches||0;
+  const points=team.points;
+  const ppg=played?points/played:null;
+  const winRate=played?(team.won/played*100):null;
+  const resLabel={W:'S',D:'U',L:'N'};
+  const formHtml=season.last5.length?season.last5.map(r=>{
+    const oppLogo=espnLogoForTeam(r.opp?.teamName)||r.opp?.teamIconUrl||'';
+    const dt=new Date(r.match.matchDateTime).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'});
+    return `<div class="tp-form-row" data-match-id="${r.match.matchID}">
+      <span class="tp-form-pill ${r.res}">${resLabel[r.res]}</span>
+      <img src="${esc(oppLogo)}" alt="" loading="lazy">
+      <span class="tp-form-opp">${r.isHome?'H':'A'} · ${esc(r.opp?.shortName||r.opp?.teamName||'')}</span>
+      <span class="tp-form-score">${r.tg}:${r.og}</span>
+      <span class="tp-form-date">${dt}</span>
+    </div>`;
+  }).join(''):'<div class="tp-empty">Noch keine abgeschlossenen Spiele.</div>';
+  const streakText=season.streakCount>=2?(season.streakType==='W'?`${season.streakCount} Siege in Folge`:season.streakType==='D'?`${season.streakCount} Unentschieden in Folge`:`${season.streakCount} Niederlagen in Folge`):null;
+  const next=season.upcoming[0];
+  let nextHtml='<div class="tp-empty">Keine weiteren Partien angesetzt.</div>';
+  if(next){
+    const isHome=next.team1?.teamId===team.teamId;
+    const opp=isHome?next.team2:next.team1;
+    const oppLogo=espnLogoForTeam(opp?.teamName)||opp?.teamIconUrl||'';
+    const dt=new Date(next.matchDateTime).toLocaleString('de-DE',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    nextHtml=`<div class="tp-next"><img src="${esc(oppLogo)}" alt="" loading="lazy"><div class="tp-next-info"><div class="tp-next-opp">${esc(opp?.shortName||opp?.teamName||'')}</div><div class="tp-next-date">${esc(dt)} Uhr</div></div><span class="tp-next-badge">${isHome?'HEIM':'AUSWÄRTS'}</span></div>`;
+  }
+  const scorersHtml=season.topScorers.length?season.topScorers.map(([name,goals],i)=>{
+    const max=season.topScorers[0][1]||1;
+    return `<div class="tp-scorer-row"><span class="tp-scorer-rank">${i+1}</span><span class="tp-scorer-name">${esc(name)}</span><span class="tp-scorer-bar-wrap"><span class="tp-scorer-bar" style="display:block;width:${goals/max*100}%"></span></span><span class="tp-scorer-goals">${goals}</span></div>`;
+  }).join(''):'<div class="tp-empty">Keine Torschützen-Daten verfügbar.</div>';
+  const body=document.getElementById('teamPopupBody');
+  body.innerHTML=`<div class="tp-hero" id="tpHero" style="background:${lg.grad}">
+      <div class="tp-league">${leagueIconHtml(lg,'xs')}<span>${esc(lg.label)}</span></div>
+      <div class="tp-logo-wrap"><img src="${esc(logo)}" alt="" loading="lazy"></div>
+      <h2 class="tp-name">${esc(team.teamName)}</h2>
+      <div class="tp-badges">
+        <span class="tp-badge">Platz ${pos}</span>
+        <span class="tp-badge points">${points} Punkte</span>
+        ${streakText?`<span class="tp-badge">${esc(streakText)}</span>`:''}
+      </div>
+    </div>
+    <div class="tp-body">
+      <div class="tp-quick-grid">
+        <div class="tp-quick-card"><span class="tp-quick-icon">🏆</span><div class="tp-quick-value">${points}</div><div class="tp-quick-label">Punkte</div></div>
+        <div class="tp-quick-card"><span class="tp-quick-icon">📊</span><div class="tp-quick-value">${ppg!=null?fmt(ppg,2):'‑'}</div><div class="tp-quick-label">Punkte/Spiel</div></div>
+        <div class="tp-quick-card"><span class="tp-quick-icon">💪</span><div class="tp-quick-value">${winRate!=null?fmt(winRate,0)+' %':'‑'}</div><div class="tp-quick-label">Siegquote</div></div>
+        <div class="tp-quick-card"><span class="tp-quick-icon">⚖️</span><div class="tp-quick-value">${team.goalDiff>0?'+':''}${team.goalDiff}</div><div class="tp-quick-label">Tordifferenz</div></div>
+      </div>
+
+      <div class="tp-section-title">Bilanz &amp; Tore</div>
+      <div class="tp-card">
+        <div class="tp-kv-grid">
+          <div class="tp-kv"><span class="k">Spiele</span><span class="v">${played}</span></div>
+          <div class="tp-kv"><span class="k">Siege / Remis / Niederlagen</span><span class="v">${team.won} / ${team.draw} / ${team.lost}</span></div>
+          <div class="tp-kv"><span class="k">Tore gesamt</span><span class="v">${season.totals.gf||team.goals}</span></div>
+          <div class="tp-kv"><span class="k">Gegentore</span><span class="v">${season.totals.ga||team.opponentGoals}</span></div>
+          <div class="tp-kv"><span class="k">Tore pro Spiel</span><span class="v">${played?fmt((season.totals.gf||team.goals)/played):'‑'}</span></div>
+          <div class="tp-kv"><span class="k">Gegentore pro Spiel</span><span class="v">${played?fmt((season.totals.ga||team.opponentGoals)/played):'‑'}</span></div>
+          <div class="tp-kv"><span class="k">Zu Null gespielt</span><span class="v">${season.cleanSheets}</span></div>
+          <div class="tp-kv"><span class="k">Ohne eigenes Tor</span><span class="v">${season.failedToScore}</span></div>
+          <div class="tp-kv"><span class="k">Größter Sieg</span><span class="v">${season.bestWin?`${season.bestWin.tg}:${season.bestWin.og} vs. ${esc(season.bestWin.opp?.shortName||season.bestWin.opp?.teamName||'')}`:'‑'}</span></div>
+          <div class="tp-kv"><span class="k">Größte Niederlage</span><span class="v">${season.bestLoss?`${season.bestLoss.tg}:${season.bestLoss.og} vs. ${esc(season.bestLoss.opp?.shortName||season.bestLoss.opp?.teamName||'')}`:'‑'}</span></div>
+        </div>
+      </div>
+
+      <div class="tp-section-title">Punkteverlauf</div>
+      <div class="tp-card tp-chart">
+        ${season.progression.length>=2?pointsChartSvg(season.progression):'<div class="tp-empty">Noch keine Spiele absolviert.</div>'}
+        ${season.progression.length>=2?`<div class="tp-chart-legend"><span>${season.finished.length} Spiele</span><span>${season.progression[season.progression.length-1]} Punkte</span></div>`:''}
+      </div>
+
+      <div class="tp-section-title">Heim &amp; Auswärts</div>
+      <div class="tp-card">
+        <table class="tp-split-table">
+          <thead><tr><th></th><th>Sp.</th><th>S</th><th>U</th><th>N</th><th>Tore</th><th>Pkt.</th></tr></thead>
+          <tbody>
+            <tr><td>Heim</td><td>${season.homeSplit.played}</td><td>${season.homeSplit.wins}</td><td>${season.homeSplit.draws}</td><td>${season.homeSplit.losses}</td><td>${season.homeSplit.gf}:${season.homeSplit.ga}</td><td><strong>${season.homeSplit.points}</strong></td></tr>
+            <tr><td>Auswärts</td><td>${season.awaySplit.played}</td><td>${season.awaySplit.wins}</td><td>${season.awaySplit.draws}</td><td>${season.awaySplit.losses}</td><td>${season.awaySplit.gf}:${season.awaySplit.ga}</td><td><strong>${season.awaySplit.points}</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tp-section-title">Letzte 5 Spiele</div>
+      <div class="tp-card">${formHtml}</div>
+
+      <div class="tp-section-title">Nächste Partie</div>
+      <div class="tp-card">${nextHtml}</div>
+
+      <div class="tp-section-title">Top-Torschützen</div>
+      <div class="tp-card">${scorersHtml}</div>
+    </div>`;
+  body.querySelectorAll('.tp-form-row').forEach(row=>{
+    const id=Number(row.dataset.matchId);
+    const r=season.finished.find(x=>x.match.matchID===id);
+    row.addEventListener('click',()=>{ closeTeamPopup(); openMatchDetail(r.match); });
+  });
+  document.getElementById('teamPopup').classList.add('active');
+  document.body.style.overflow='hidden';
+  if(logo){
+    colorFromLogo(logo).then(color=>{
+      if(!color) return;
+      const hero=document.getElementById('tpHero');
+      if(hero) hero.style.background=teamHeroGradient(color,lg.grad);
+    });
+  }
+}
+function closeTeamPopup(){ document.getElementById('teamPopup').classList.remove('active'); document.body.style.overflow=''; }
 
 // ---------- Matches ----------
 function findTodayEventForMatch(match){

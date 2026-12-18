@@ -14,7 +14,7 @@ Live-Tabellen, Partien, Live-Scores, Aufstellungen, Karten und Statistiken aus B
 - **Tabelle**: Spieltag, Punkte, Tore, Tordifferenz und farbige Qualifikationszonen je nach Wettbewerb
 - **Partien**: Spieltage per Wischen oder Pfeiltasten wechseln; jede Partie zeigt Datum, Uhrzeit und Live-Status
 - **Match-Details**: Übersicht mit Toren, Gelben/Roten Karten und Auswechslungen; Aufstellung mit Startelf, Formation und Bank; Statistik mit Ballbesitz, Schüssen, Ecken, Fouls, Passquote u. a.
-- **Team-Details**: Tippen auf eine Tabellenzeile zeigt Saison-Statistik
+- **Team-Details**: Tippen auf eine Tabellenzeile öffnet ein Team-Popup mit Teamfarbe, Punkte/Spiel, Siegquote, Tordifferenz, Toren/Gegentoren, Zu-Null-Spielen, größtem Sieg/Niederlage, Punkteverlauf-Chart, Heim-/Auswärts-Bilanz, letzten 5 Spielen (klickbar), nächster Partie und Top-Torschützen
 - **Live-Aktualisierung**: automatisch alle 60 Sekunden (nur bei sichtbarem Tab) oder manuell
 - **Dark Mode**: automatisch über die Systemeinstellung
 - **Deep-Links**: `#liga=ucl&saison=2026&spieltag=5&tab=partien`
