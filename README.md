@@ -1,6 +1,6 @@
-# ⚽ Live Bundesliga Tabelle
+# ⚽ Bundesliga & Europapokal – Live-Tabelle
 
-Eine moderne, live aktualisierte Bundesliga-Tabelle mit schönen Visualisierungen und Automatisierungen.
+Live-Tabellen, Partien und Torschützen aus Bundesliga und Europapokal.
 
 ## 🚀 Live ansehen
 
@@ -8,22 +8,19 @@ Eine moderne, live aktualisierte Bundesliga-Tabelle mit schönen Visualisierunge
 
 ## ✨ Features
 
-- **Live-Daten**: Automatische Updates während Spieltagen (alle 30 Minuten)
-- **Form-Analyse**: Die letzten 5 Spiele als farbige Punkte (🟢 Sieg, 🟡 Unentschieden, 🔴 Niederlage)
-- **Position-Änderungen**: ⬆️ Gestiegen / ⬇️ Gefallen / ─ Unverändert
-- **Qualifikationszonen**:
-  - 🟢 Champions League (Platz 1-4)
-  - 🟡 Europa League (Platz 5)
-  - 🟠 Conference League (Platz 6)
-  - 🟣 Relegation (Platz 16)
-  - 🔴 Abstieg (Platz 17-18)
-- **Saison-Wähler**: Wechsle zwischen aktuellen und vergangenen Spielzeiten
-- **Responsive Design**: Funktioniert auf allen Geräten
-- **Auto-Update Toggle**: Ein/Aus Schalter für automatische Updates
+- **Wettbewerbe**: 1. Bundesliga, 2. Bundesliga, 3. Liga, Champions League, Europa League, Conference League, Nations League
+- **Tabelle**: Spieltag, Punkte, Tore, Tordifferenz und farbige Qualifikationszonen je nach Wettbewerb
+- **Partien**: Spieltage per Wischen oder Pfeiltasten wechseln; Heim- und Auswärtsteam stehen nebeneinander mit Torzahl direkt daneben
+- **Spiel-Details**: Tippen auf eine Partie zeigt Ergebnis, Halbzeitstand und alle Torschützen mit Team-Logo
+- **Team-Details**: Tippen auf eine Tabellenzeile zeigt Saison-Statistik (Siege, Unentschieden, Niederlagen, Siegquote, Tore pro Spiel)
+- **Live-Aktualisierung**: manuell oder automatisch alle 60 Sekunden (nur bei sichtbarem Tab)
+- **Dark Mode**: automatisch über die Systemeinstellung
+- **Deep-Links**: `#liga=ucl&saison=2026&spieltag=5&tab=partien`
+- **Robuste Datenabfrage**: Timeout, Retry mit Backoff und Cache pro Spieltag
 
 ## 📝 License
 
-Open Source - frei verwendbar.
+Open Source – frei verwendbar.
 
 ---
 
