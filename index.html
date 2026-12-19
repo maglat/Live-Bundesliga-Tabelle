@@ -181,6 +181,12 @@ img{max-width:100%;}
 .today-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.6rem;}
 .today-title{display:flex;align-items:center;gap:.45rem;font-weight:800;font-size:.9rem;}
 .today-title .live-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:pulseDot 1.6s infinite;}
+.strip-live-btn{margin-left:.25rem;display:inline-flex;align-items:center;gap:.28rem;padding:.16rem .48rem;border:none;border-radius:20px;background:#ef4444;color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.04em;cursor:pointer;transition:filter .15s,transform .15s;}
+.strip-live-btn:hover{filter:brightness(1.12);transform:translateY(-1px);}
+.strip-live-btn[hidden]{display:none;}
+.today-title .strip-live-btn .live-dot{width:6px;height:6px;background:#fff;animation:pulseDot 1.2s infinite;}
+.today-card.live-jump{animation:liveJump 1.2s ease-out;}
+@keyframes liveJump{0%{box-shadow:0 0 0 0 rgba(239,68,68,.85)}70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
 .today-count{font-size:.72rem;color:var(--muted);font-weight:700;}
 .today-scroll{display:flex;gap:.65rem;overflow-x:auto;padding-bottom:.15rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;}
 .today-scroll::-webkit-scrollbar{height:4px;}
@@ -648,7 +654,7 @@ th.num{text-align:right;}
   <!-- MATCH STRIP: HEUTE + NÄCHSTE PARTIEN -->
   <section class="today-section" id="matchStripSection" hidden>
     <div class="today-head">
-      <div class="today-title"><span class="live-dot"></span> <span id="stripTitle">Heute &amp; Nächste Partien</span></div>
+      <div class="today-title"><span class="live-dot"></span> <span id="stripTitle">Heute &amp; Nächste Partien</span><button class="strip-live-btn" id="stripLiveBtn" type="button" title="Zum Live-Spiel springen" hidden><span class="live-dot"></span><span class="strip-live-label">LIVE</span></button></div>
       <div class="today-count" id="stripCount"></div>
     </div>
     <div class="today-scroll" id="matchStrip"></div>
@@ -1171,7 +1177,24 @@ function renderMatchStrip(){
     card.addEventListener('click',()=>openMatchDetail(m));
     strip.appendChild(card);
   });
+  const liveCards=[...strip.querySelectorAll('.today-card.live')];
+  const liveBtn=document.getElementById('stripLiveBtn');
+  liveBtn.hidden=liveCards.length===0;
+  liveBtn.querySelector('.strip-live-label').textContent=liveCards.length>1?`LIVE ${liveCards.length}`:'LIVE';
 }
+document.getElementById('stripLiveBtn').addEventListener('click',()=>{
+  const strip=document.getElementById('matchStrip');
+  const live=strip.querySelector('.today-card.live');
+  if(!live) return;
+  const stripRect=strip.getBoundingClientRect();
+  const liveRect=live.getBoundingClientRect();
+  const target=strip.scrollLeft + liveRect.left - stripRect.left - (strip.clientWidth-liveRect.width)/2;
+  strip.scrollTo({left:Math.max(0,target),behavior:'auto'});
+  live.classList.remove('live-jump');
+  void live.offsetWidth;
+  live.classList.add('live-jump');
+  setTimeout(()=>live.classList.remove('live-jump'),1300);
+});
 
 // ---------- Table ----------
 function zoneFor(pos){
