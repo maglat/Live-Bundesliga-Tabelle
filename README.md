@@ -10,8 +10,8 @@ Live-Tabellen, Partien, Live-Scores, Aufstellungen, Karten und Statistiken aus B
 
 - **Header**: modernes Sport-Dashboard mit dynamischer Liga-Farbe, Ligawasserzeichen und Glas-Toolbar
 - **Wettbewerbe**: 1. Bundesliga, 2. Bundesliga, 3. Liga, Champions League, Europa League, Conference League, Nations League
-- **Heute & Nächste Partien**: eine gemeinsame Leiste mit allen Partien des Tages (Live-Score/Spielminute) und direkt anschließend den kommenden Spielen der gewählten Liga; der LIVE-Button im Titel springt zur ersten laufenden Partie und hebt sie hervor. Tippen öffnet die Match-Details. Ligen mit Spielen heute tragen ein Badge im Liga-Dropdown.
-- **Moderne Liga-Auswahl**: eigenes Dropdown mit Ligalogos, Heute-Badges und Animation
+- **Heute & Nächste Partien**: eine gemeinsame Leiste mit allen Partien des Tages (Live-Score/Spielminute) und direkt anschließend den kommenden Spielen der gewählten Liga; der LIVE-Button im Titel springt zur ersten laufenden Partie und hebt sie hervor. Tippen öffnet die Match-Details. Ligen mit Spielen heute tragen ein Badge in der Liga-Leiste.
+- **Liga-Auswahl als Scroll-Leiste**: horizontale Chips mit Ligalogos, Namen und Heute-Badges; aktive Liga farblich hervorgehoben und automatisch in den sichtbaren Bereich gescrollt
 - **Suche**: Teamnamen oder Spieltag (z. B. „bayern“, „spieltag 15“) direkt springen – Team öffnet das Team-Popup, Spieltag wechselt zu den Partien
 - **Favoriten-Team**: Stern in der Tabellenzeile setzt das Lieblingsteam; oben bleibt eine Karte mit Tabellenplatz, Punkten und nächster Partie bzw. Live-Score. Gespeichert im Browser, ligaübergreifend
 - **Tabelle**: Spieltag, Punkte, Tore, Tordifferenz und farbige Qualifikationszonen je nach Wettbewerb
