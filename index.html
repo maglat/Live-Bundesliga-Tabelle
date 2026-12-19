@@ -645,25 +645,13 @@ th.num{text-align:right;}
   <!-- FAVORITE -->
   <section class="fav-card" id="favCard"></section>
 
-  <!-- TODAY -->
-  <section class="today-section" id="todaySection" hidden>
+  <!-- MATCH STRIP: HEUTE + NÄCHSTE PARTIEN -->
+  <section class="today-section" id="matchStripSection" hidden>
     <div class="today-head">
-      <div class="today-title"><span class="live-dot"></span> Heute · <span id="todayDate"></span></div>
-      <div class="today-count" id="todayCount"></div>
+      <div class="today-title"><span class="live-dot"></span> <span id="stripTitle">Heute &amp; Nächste Partien</span></div>
+      <div class="today-count" id="stripCount"></div>
     </div>
-    <div class="today-scroll" id="todayStrip"></div>
-  </section>
-
-  <!-- UPCOMING FIXTURES -->
-  <section class="fixtures" id="fixturesSection" hidden>
-    <div class="fixtures-head">
-      <div class="fixtures-title">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        Nächste Partien
-      </div>
-      <button class="fixtures-more" id="fixturesMore" type="button">Alle Spieltage</button>
-    </div>
-    <div class="fixtures-list" id="fixturesList"></div>
+    <div class="today-scroll" id="matchStrip"></div>
   </section>
 
   <div class="tabs">
@@ -799,9 +787,6 @@ const searchInput = document.getElementById('searchInput');
 const searchClear = document.getElementById('searchClear');
 const searchResults = document.getElementById('searchResults');
 const favCard = document.getElementById('favCard');
-const fixturesSection = document.getElementById('fixturesSection');
-const fixturesList = document.getElementById('fixturesList');
-const fixturesMore = document.getElementById('fixturesMore');
 
 const state = {
   league:'bl1', season:null, tab:'table', matchday:null, table:[], matches:[], matchdays:[], loading:false,
@@ -1123,20 +1108,27 @@ async function loadToday(){
   }catch(e){}
   events.sort((a,b)=>new Date(a.date)-new Date(b.date));
   state.todayEvents=events;
-  renderToday();
+  renderMatchStrip();
   renderFavorite();
   updateLeagueButton();
   buildLeagueMenu();
 }
-function renderToday(){
-  const sec=document.getElementById('todaySection');
-  const strip=document.getElementById('todayStrip');
-  if(!state.todayEvents.length){ sec.hidden=true; return; }
+function renderMatchStrip(){
+  const sec=document.getElementById('matchStripSection');
+  const strip=document.getElementById('matchStrip');
+  const todayEvents=state.todayEvents||[];
+  const todayKey=dateKey(new Date());
+  const upcoming=(state.matches||[])
+    .filter(m=>!m.matchIsFinished && dateKey(new Date(m.matchDateTime))>todayKey)
+    .sort((a,b)=>new Date(a.matchDateTime)-new Date(b.matchDateTime))
+    .slice(0,8);
+  if(!todayEvents.length && !upcoming.length){ sec.hidden=true; strip.innerHTML=''; return; }
   sec.hidden=false;
-  document.getElementById('todayDate').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
-  document.getElementById('todayCount').textContent=`${state.todayEvents.length} ${state.todayEvents.length===1?'Partie':'Partien'}`;
+  document.getElementById('stripTitle').textContent=todayEvents.length?'Heute & Nächste Partien':'Nächste Partien';
+  const total=todayEvents.length+upcoming.length;
+  document.getElementById('stripCount').textContent=`${total} ${total===1?'Partie':'Partien'}`;
   strip.innerHTML='';
-  state.todayEvents.forEach((ev,i)=>{
+  todayEvents.forEach((ev,i)=>{
     const lg=LEAGUES.find(l=>l.key===ev.leagueKey)||LEAGUES[0];
     const {home,away}=espnCompetitors(ev);
     const info=espnStatusInfo(ev);
@@ -1158,6 +1150,25 @@ function renderToday(){
       if(ev._olb) openOlbDetail(ev._olb, ev.leagueKey);
       else openEspnDetail(ev);
     });
+    strip.appendChild(card);
+  });
+  const lg=LEAGUES.find(l=>l.key===state.league)||LEAGUES[0];
+  upcoming.forEach((m,i)=>{
+    const dt=new Date(m.matchDateTime);
+    const dateStr=dt.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
+    const timeStr=dt.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+    const hLogo=espnLogoForTeam(m.team1?.teamName)||m.team1?.teamIconUrl||'';
+    const aLogo=espnLogoForTeam(m.team2?.teamName)||m.team2?.teamIconUrl||'';
+    const card=document.createElement('button');
+    card.type='button'; card.className='today-card upcoming-card';
+    card.style.setProperty('--i',todayEvents.length+i);
+    card.innerHTML=`<div class="tc-top">${leagueIconHtml(lg,'xs')}<span class="tc-league">${esc(lg.short)}</span><span class="tc-status pre">${esc(dateStr)}</span></div>
+      <div class="tc-teams">
+        <div class="tc-team"><img src="${esc(hLogo)}" alt="" loading="lazy"><span class="tc-name">${esc(m.team1?.shortName||m.team1?.teamName||'')}</span></div>
+        <div class="tc-kick">${esc(timeStr)}</div>
+        <div class="tc-team"><img src="${esc(aLogo)}" alt="" loading="lazy"><span class="tc-name">${esc(m.team2?.shortName||m.team2?.teamName||'')}</span></div>
+      </div>`;
+    card.addEventListener('click',()=>openMatchDetail(m));
     strip.appendChild(card);
   });
 }
@@ -1751,36 +1762,6 @@ document.addEventListener('click',e=>{
   if(!e.target.closest('#searchBar')) searchResults.classList.remove('open');
 });
 
-// ---------- Upcoming fixtures ----------
-function renderFixtures(){
-  const nowTs=Date.now();
-  const upcoming=(state.matches||[])
-    .filter(m=>!m.matchIsFinished && new Date(m.matchDateTime).getTime()>=nowTs)
-    .sort((a,b)=>new Date(a.matchDateTime)-new Date(b.matchDateTime))
-    .slice(0,8);
-  if(!upcoming.length){ fixturesSection.hidden=true; fixturesList.innerHTML=''; return; }
-  fixturesSection.hidden=false;
-  fixturesList.innerHTML='';
-  upcoming.forEach(m=>{
-    const dt=new Date(m.matchDateTime);
-    const dateStr=dt.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
-    const timeStr=dt.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-    const hLogo=espnLogoForTeam(m.team1?.teamName)||m.team1?.teamIconUrl||'';
-    const aLogo=espnLogoForTeam(m.team2?.teamName)||m.team2?.teamIconUrl||'';
-    const card=document.createElement('div');
-    card.className='fixture-card';
-    const mdText=state.fallbackMatches?'':` · Spieltag ${esc(m.group?.groupOrderID??'')}`;
-    card.innerHTML=`<div class="fixture-date">${esc(dateStr)}${mdText}</div>
-      <div class="fixture-row"><img src="${esc(hLogo)}" alt="" loading="lazy"><span>${esc(m.team1?.shortName||m.team1?.teamName||'')}</span></div>
-      <div class="fixture-vs">vs.</div>
-      <div class="fixture-row"><img src="${esc(aLogo)}" alt="" loading="lazy"><span>${esc(m.team2?.shortName||m.team2?.teamName||'')}</span></div>
-      <div class="fixture-time">${esc(timeStr)} Uhr</div>`;
-    card.addEventListener('click',()=>openMatchDetail(m));
-    fixturesList.appendChild(card);
-  });
-}
-fixturesMore.addEventListener('click',()=>switchTab('matches'));
-
 // ---------- Detail popup ----------
 function setDetailTab(name){
   document.querySelectorAll('.detail-tab').forEach(b=>b.classList.toggle('active',b.dataset.dtab===name));
@@ -2176,7 +2157,7 @@ async function refresh(){
       loader.innerHTML='❌ Tabelle konnte nicht geladen werden.';
     }
     renderFavorite();
-    renderFixtures();
+    renderMatchStrip();
     if(state.tab==='matches') renderMatches();
     else updateMdNav();
     writeHash();
