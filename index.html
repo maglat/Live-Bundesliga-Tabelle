@@ -113,6 +113,23 @@ img{max-width:100%;}
 .hero .switch{background:rgba(255,255,255,.18);}
 .hero .switch.active{background:var(--league-color);}
 .hero .switch::after{background:#fff;}
+.league-strip-wrap{flex:1 0 100%;display:flex;flex-direction:column;gap:.3rem;min-width:0;}
+.league-strip{display:flex;gap:.45rem;overflow-x:auto;padding:.05rem .05rem .25rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;}
+.league-strip::-webkit-scrollbar{height:4px;}
+.league-strip::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:4px;}
+.league-chip{
+  display:inline-flex;align-items:center;gap:.4rem;flex:none;padding:.36rem .58rem;border-radius:12px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;
+  font-size:.76rem;font-weight:700;cursor:pointer;white-space:nowrap;scroll-snap-align:start;
+  transition:border-color .18s,background .18s,transform .15s;
+}
+.league-chip:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.12);transform:translateY(-1px);}
+.league-chip.active{border-color:var(--chip-color,#60a5fa);background:rgba(255,255,255,.16);box-shadow:0 0 0 2px rgba(255,255,255,.05),0 4px 14px rgba(0,0,0,.25);}
+.league-chip .league-icon{width:22px;height:22px;}
+.chip-today{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 .3rem;border-radius:20px;background:#ef4444;color:#fff;font-size:.6rem;font-weight:800;line-height:1;}
+@media (max-width:640px){
+  .league-chip{font-size:.72rem;padding:.32rem .5rem;}
+}
 
 /* ---------- Custom Dropdown ---------- */
 .dropdown{position:relative;}
@@ -241,6 +258,7 @@ img{max-width:100%;}
 .fav-remove:hover{color:#ef4444;background:var(--hover);}
 .fav-main{display:flex;align-items:center;gap:.75rem;}
 .fav-logo{width:44px;height:44px;object-fit:contain;flex:none;}
+.fav-logo-placeholder{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--hover);color:#f59e0b;font-size:1.3rem;}
 .fav-info{flex:1;min-width:0;}
 .fav-name{font-size:.95rem;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .fav-sub{font-size:.74rem;color:var(--muted);margin-top:.1rem;}
@@ -614,17 +632,9 @@ th.num{text-align:right;}
       </div>
     </div>
     <div class="hero-controls">
-      <div class="ctrl-group">
+      <div class="league-strip-wrap">
         <span class="control-label">Liga</span>
-        <div class="dropdown" id="leagueDropdown">
-          <button class="dropdown-btn" id="leagueBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
-            <span class="league-icon-slot" id="leagueBtnIcon"></span>
-            <span class="dropdown-label" id="leagueBtnLabel">1. Bundesliga</span>
-            <span class="today-dot" id="leagueTodayDot" hidden></span>
-            <svg class="chev" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="dropdown-menu" id="leagueMenu" role="listbox"></div>
-        </div>
+        <div class="league-strip" id="leagueStrip" role="tablist" aria-label="Liga auswählen"></div>
       </div>
       <div class="ctrl-group">
         <span class="control-label">Saison</span>
@@ -771,12 +781,7 @@ const ZONES = {
   nla:[]
 };
 
-const leagueDropdown = document.getElementById('leagueDropdown');
-const leagueBtn = document.getElementById('leagueBtn');
-const leagueMenu = document.getElementById('leagueMenu');
-const leagueBtnIcon = document.getElementById('leagueBtnIcon');
-const leagueBtnLabel = document.getElementById('leagueBtnLabel');
-const leagueTodayDot = document.getElementById('leagueTodayDot');
+const leagueStrip = document.getElementById('leagueStrip');
 const seasonSelect = document.getElementById('season');
 const matchdaySpan = document.getElementById('matchday');
 const totalMatchdaysSpan = document.getElementById('totalMatchdays');
@@ -826,7 +831,6 @@ function readHash(){
   if(saison && [...seasonSelect.options].some(o=>o.value==String(saison))) seasonSelect.value = saison;
   state.matchday = h.get('spieltag') ? parseInt(h.get('spieltag'),10) : null;
   state.tab = h.get('tab')==='partien' ? 'matches' : 'table';
-  leagueBtnLabel.textContent = LEAGUES.find(l=>l.key===state.league).label;
 }
 function writeHash(){
   const p = new URLSearchParams();
@@ -1023,39 +1027,40 @@ function leagueIconHtml(l,size='sm'){
 }
 function updateLeagueButton(){
   const l=LEAGUES.find(x=>x.key===state.league)||LEAGUES[0];
-  leagueBtnIcon.innerHTML=leagueIconHtml(l,'md');
-  leagueBtnLabel.textContent=l.label;
-  const cnt=state.todayEvents.filter(e=>e.leagueKey===l.key).length;
-  leagueTodayDot.hidden=!cnt;
-  leagueTodayDot.textContent=cnt||'';
   const hero=document.getElementById('hero');
   if(hero) hero.style.setProperty('--league-color',l.color||'#60a5fa');
   const watermark=document.getElementById('heroWatermark');
   if(watermark) watermark.innerHTML=leagueIconHtml(l,'xl');
 }
-function buildLeagueMenu(){
-  leagueMenu.innerHTML='';
+function buildLeagueStrip(){
+  leagueStrip.innerHTML='';
   LEAGUES.forEach(l=>{
     const cnt=state.todayEvents.filter(e=>e.leagueKey===l.key).length;
-    const item=document.createElement('button');
-    item.type='button'; item.className='league-option'+(l.key===state.league?' active':'');
-    item.setAttribute('role','option');
-    item.innerHTML=`${leagueIconHtml(l,'sm')}<span class="opt-name">${esc(l.label)}</span>`+
-      (cnt?`<span class="opt-today"><span class="dot"></span>Heute ${cnt}</span>`:'')+
-      (l.key===state.league?'<span class="opt-check">✓</span>':'');
-    item.addEventListener('click',()=>{ selectLeague(l.key); closeLeagueMenu(); });
-    leagueMenu.appendChild(item);
+    const chip=document.createElement('button');
+    chip.type='button';
+    chip.className='league-chip'+(l.key===state.league?' active':'');
+    chip.style.setProperty('--chip-color',l.color||'#60a5fa');
+    chip.setAttribute('role','tab');
+    chip.setAttribute('aria-selected',String(l.key===state.league));
+    chip.innerHTML=`${leagueIconHtml(l,'sm')}<span class="chip-name">${esc(l.label)}</span>`+(cnt?`<span class="chip-today">${cnt}</span>`:'');
+    chip.addEventListener('click',()=>selectLeague(l.key));
+    leagueStrip.appendChild(chip);
   });
+  const active=leagueStrip.querySelector('.league-chip.active');
+  if(active){
+    const sr=leagueStrip.getBoundingClientRect();
+    const cr=active.getBoundingClientRect();
+    if(cr.left<sr.left || cr.right>sr.right){
+      const target=leagueStrip.scrollLeft + cr.left - sr.left - (leagueStrip.clientWidth-cr.width)/2;
+      leagueStrip.scrollTo({left:Math.max(0,target),behavior:'auto'});
+    }
+  }
 }
-function openLeagueMenu(){ leagueDropdown.classList.add('open'); leagueBtn.setAttribute('aria-expanded','true'); }
-function closeLeagueMenu(){ leagueDropdown.classList.remove('open'); leagueBtn.setAttribute('aria-expanded','false'); }
-leagueBtn.addEventListener('click',e=>{ e.stopPropagation(); leagueDropdown.classList.contains('open')?closeLeagueMenu():openLeagueMenu(); });
-document.addEventListener('click',e=>{ if(!leagueDropdown.contains(e.target)) closeLeagueMenu(); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeLeagueMenu(); closeDetailPopup(); closeTeamPopup(); }});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDetailPopup(); closeTeamPopup(); }});
 function selectLeague(key){
   if(state.league===key) return;
   state.league=key; state.matchday=null;
-  updateLeagueButton(); buildLeagueMenu();
+  updateLeagueButton(); buildLeagueStrip();
   refresh();
 }
 
@@ -1117,7 +1122,7 @@ async function loadToday(){
   renderMatchStrip();
   renderFavorite();
   updateLeagueButton();
-  buildLeagueMenu();
+  buildLeagueStrip();
 }
 function renderMatchStrip(){
   const sec=document.getElementById('matchStripSection');
@@ -1635,7 +1640,7 @@ function saveFavorite(){
 }
 function setFavorite(team){
   if(!team) return;
-  state.favorite={teamId:team.teamId, teamName:team.teamName, shortName:team.shortName||team.teamName};
+  state.favorite={teamId:team.teamId, teamName:team.teamName, shortName:team.shortName||team.teamName, logo:espnLogoForTeam(team.teamName)||team.teamIconUrl||''};
   saveFavorite();
   renderFavorite();
   renderTable();
@@ -1679,7 +1684,7 @@ function renderFavorite(){
   if(!fav){ favCard.classList.remove('visible'); favCard.innerHTML=''; return; }
   favCard.classList.add('visible');
   const teamRow=(state.table||[]).find(t=>t.teamId===fav.teamId || teamsMatch(t.teamName,fav.teamName));
-  const logo=espnLogoForTeam(fav.teamName)||teamRow?.teamIconUrl||'';
+  const logo=espnLogoForTeam(fav.teamName)||fav.logo||teamRow?.teamIconUrl||'';
   const lg=LEAGUES.find(l=>l.key===state.league)||LEAGUES[0];
   const info=favoriteMatchInfo();
   let nextHtml='';
@@ -1704,7 +1709,7 @@ function renderFavorite(){
       <button class="fav-remove" id="favRemove" type="button">Entfernen</button>
     </div>
     <div class="fav-main">
-      <img class="fav-logo" src="${esc(logo)}" alt="" loading="lazy">
+      ${logo?`<img class="fav-logo" src="${esc(logo)}" alt="" loading="lazy">`:'<div class="fav-logo fav-logo-placeholder">★</div>'}
       <div class="fav-info">
         <div class="fav-name">${esc(fav.shortName||fav.teamName)}</div>
         <div class="fav-sub">${teamRow?`Platz ${state.table.indexOf(teamRow)+1} · ${teamRow.points} Punkte`:'Favorit gespeichert'}</div>
@@ -2222,7 +2227,7 @@ refreshBtn.addEventListener('click',()=>{
 readHash();
 loadFavorite();
 updateLeagueButton();
-buildLeagueMenu();
+buildLeagueStrip();
 switchTab(state.tab);
 refresh();
 loadToday();
