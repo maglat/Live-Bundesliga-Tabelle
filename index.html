@@ -280,6 +280,8 @@ img{max-width:100%;}
 @keyframes viewSlideRight{from{transform:translateX(-28px);opacity:.25}to{transform:none;opacity:1}}
 .info{display:flex;align-items:center;gap:.45rem;font-size:.82rem;color:var(--muted);margin:.2rem .1rem .6rem;}
 .info span{font-weight:800;color:var(--text);}
+.fallback-note{margin:.1rem .1rem .6rem;padding:.45rem .65rem;border-radius:10px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#b45309;font-size:.76rem;font-weight:600;}
+@media (prefers-color-scheme:dark){.fallback-note{color:#fbbf24;}}
 .loader{display:flex;align-items:center;justify-content:center;gap:.55rem;color:var(--muted);font-size:.88rem;padding:2rem;}
 .loader-spinner{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;flex:none;}
 .empty-state{text-align:center;color:var(--muted);padding:2rem 1rem;background:var(--card);border-radius:18px;border:1px solid var(--border);}
@@ -675,6 +677,7 @@ th.num{text-align:right;}
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       Aktueller Spieltag: <span id="matchday">‑</span> / <span id="totalMatchdays">‑</span>
     </p>
+    <p class="fallback-note" id="fallbackNote" hidden>openligadb ist gerade nicht erreichbar — Tabelle und Partien kommen übergangsweise von ESPN.</p>
     <p class="loader" id="table-loader" aria-live="polite"><span class="loader-spinner"></span> Lade Tabelle …</p>
     <div class="table-wrap">
       <table id="tbl">
@@ -803,7 +806,7 @@ const fixturesMore = document.getElementById('fixturesMore');
 const state = {
   league:'bl1', season:null, tab:'table', matchday:null, table:[], matches:[], matchdays:[], loading:false,
   todayEvents:[], leagueLogos:{}, espnTeamLogos:{}, autoRefresh:true,
-  favorite:null, searchQuery:''
+  favorite:null, searchQuery:'', fallbackTable:false, fallbackMatches:false
 };
 let autoRefreshTimer = null;
 
@@ -890,20 +893,75 @@ async function fetchEspnSummary(slug, eventId){
   cacheSet(key,data);
   return data;
 }
-async function fetchEspnTeamLogos(slug, season){
-  const key=`espnteams:v2:${slug}:${season}`;
+async function fetchEspnStandings(slug, season){
+  const key=`espnstand:v1:${slug}:${season}`;
   const c=cacheGet(key,600000);
   if(c) return c;
   const data=await fetchJSON(`https://site.web.api.espn.com/apis/v2/sports/soccer/${slug}/standings?season=${season}`);
+  const children=data.children||[];
+  const table=[];
   const map={};
-  (data.children||[]).forEach(ch=>{
+  children.forEach(ch=>{
     ((ch.standings||{}).entries||[]).forEach(e=>{
       const logo=e.team?.logos?.[0]?.href||'';
-      if(e.team?.displayName) map[e.team.displayName]={id:e.team.id||null, logo};
+      const name=e.team?.displayName||'';
+      if(!name) return;
+      map[name]={id:e.team.id||null, logo};
+      const stats={};
+      (e.stats||[]).forEach(s=>{ if(s.name && s.value!=null) stats[s.name]=Number(s.value); });
+      table.push({
+        teamId:String(e.team.id||''),
+        teamName:name,
+        shortName:e.team.shortDisplayName||name,
+        teamIconUrl:logo,
+        matches:stats.gamesPlayed||0,
+        won:stats.wins||0,
+        draw:stats.ties||0,
+        lost:stats.losses||0,
+        goals:stats.pointsFor||0,
+        opponentGoals:stats.pointsAgainst||0,
+        goalDiff:stats.pointDifferential||0,
+        points:stats.points||0,
+        rank:stats.rank||0
+      });
     });
   });
-  cacheSet(key,map);
-  return map;
+  table.sort((a,b)=>(a.rank||999)-(b.rank||999));
+  const result={table: children.length===1?table:[], map};
+  cacheSet(key,result);
+  return result;
+}
+async function fetchEspnFallbackMatches(slug){
+  const today=new Date();
+  const dates=[];
+  for(let off=-2; off<=21; off++){
+    const d=new Date(today); d.setDate(d.getDate()+off); dates.push(dateKey(d));
+  }
+  const results=await Promise.allSettled(dates.map(d=>fetchEspnScoreboard(slug,d)));
+  const map=new Map();
+  results.forEach(r=>{
+    if(r.status==='fulfilled') (r.value.events||[]).forEach(e=>map.set(e.id,e));
+  });
+  const events=[...map.values()].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  let md=1, prevDate=null;
+  return events.map(e=>{
+    const dt=new Date(e.date);
+    if(prevDate && dt-prevDate>3*86400000) md++;
+    prevDate=dt;
+    const {home,away}=espnCompetitors(e);
+    const st=e.status?.type?.state;
+    const hs=home.score!=null?Number(home.score):null;
+    const as=away.score!=null?Number(away.score):null;
+    return {
+      matchID:e.id,
+      matchDateTime:e.date,
+      team1:{teamId:String(home?.team?.id||''), teamName:home?.team?.displayName||'', shortName:home?.team?.shortDisplayName||home?.team?.displayName||'', teamIconUrl:teamLogoOf(home)},
+      team2:{teamId:String(away?.team?.id||''), teamName:away?.team?.displayName||'', shortName:away?.team?.shortDisplayName||away?.team?.displayName||'', teamIconUrl:teamLogoOf(away)},
+      matchIsFinished:st==='post',
+      matchResults:(hs!=null&&as!=null)?[{resultTypeID:2,pointsTeam1:hs,pointsTeam2:as}]:[],
+      group:{groupOrderID:md}
+    };
+  });
 }
 async function fetchEspnTeamMeta(slug, teamId){
   const key=`espnteam:${slug}:${teamId}`;
@@ -1132,7 +1190,7 @@ function renderTable(){
     if(z) tr.classList.add(z.cls);
     const logoUrl=espnLogoForTeam(team.teamName)||team.teamIconUrl;
     const logo=logoUrl?`<img src="${esc(logoUrl)}" alt="" loading="lazy">`:'';
-    const isFav=state.favorite && state.favorite.teamId===team.teamId;
+    const isFav=state.favorite && (state.favorite.teamId===team.teamId || teamsMatch(state.favorite.teamName,team.teamName));
     tr.innerHTML=`<td>${pos}</td>
       <td class="team-cell">${logo}<span>${esc(team.teamName)}</span><button class="fav-star${isFav?' active':''}" type="button" aria-label="Als Favorit setzen" title="Als Favorit setzen">${isFav?'★':'☆'}</button></td>
       <td class="num">${team.matches}</td>
@@ -1146,7 +1204,7 @@ function renderTable(){
     const star=tr.querySelector('.fav-star');
     star.addEventListener('click',e=>{
       e.stopPropagation();
-      if(state.favorite && state.favorite.teamId===team.teamId) clearFavorite(); else setFavorite(team);
+      if(state.favorite && (state.favorite.teamId===team.teamId || teamsMatch(state.favorite.teamName,team.teamName))) clearFavorite(); else setFavorite(team);
     });
     tbody.appendChild(tr);
   });
@@ -1462,7 +1520,7 @@ function renderMatches(){
 function updateMdNav(){
   const idx=state.matchdays.indexOf(state.matchday);
   const list=state.matches.filter(m=>m.group && m.group.groupOrderID===state.matchday);
-  mdLabel.textContent=`Spieltag ${state.matchday}`;
+  mdLabel.textContent=state.fallbackMatches?'Aktuelle Partien':`Spieltag ${state.matchday}`;
   mdDates.textContent=formatMatchdayDates(list);
   mdPrev.disabled=idx<=0;
   mdNext.disabled=idx<0 || idx>=state.matchdays.length-1;
@@ -1557,11 +1615,14 @@ function clearFavorite(){
 function favoriteMatchInfo(){
   const fav=state.favorite;
   if(!fav) return null;
-  const all=(state.matches||[]).filter(m=>m.team1?.teamId===fav.teamId || m.team2?.teamId===fav.teamId);
-  const nowTs=Date.now();
-  const upcoming=all.filter(m=>!m.matchIsFinished).sort((a,b)=>new Date(a.matchDateTime)-new Date(b.matchDateTime));
   const espnInfo=espnTeamInfoForTeam(fav.teamName);
   const espnId=espnInfo?.id ? String(espnInfo.id) : null;
+  const all=(state.matches||[]).filter(m=>{
+    const ids=[m.team1?.teamId,m.team2?.teamId];
+    return ids.includes(fav.teamId) || (espnId && ids.includes(espnId));
+  });
+  const nowTs=Date.now();
+  const upcoming=all.filter(m=>!m.matchIsFinished).sort((a,b)=>new Date(a.matchDateTime)-new Date(b.matchDateTime));
   const liveEv=espnId ? state.todayEvents.find(e=>{
     const c=espnCompetitors(e);
     return c.home?.team?.id===espnId || c.away?.team?.id===espnId;
@@ -1573,7 +1634,7 @@ function favoriteMatchInfo(){
     return {live:true, opp:isHome?c.away?.team:c.home?.team, hs:c.home?.score, as:c.away?.score, isHome, ev:liveEv};
   }
   if(nextMatch){
-    const isHome=nextMatch.team1?.teamId===fav.teamId;
+    const isHome=nextMatch.team1?.teamId===fav.teamId || nextMatch.team1?.teamId===espnId;
     const opp=isHome?nextMatch.team2:nextMatch.team1;
     return {live:false, nextMatch, opp, isHome};
   }
@@ -1583,7 +1644,7 @@ function renderFavorite(){
   const fav=state.favorite;
   if(!fav){ favCard.classList.remove('visible'); favCard.innerHTML=''; return; }
   favCard.classList.add('visible');
-  const teamRow=(state.table||[]).find(t=>t.teamId===fav.teamId);
+  const teamRow=(state.table||[]).find(t=>t.teamId===fav.teamId || teamsMatch(t.teamName,fav.teamName));
   const logo=espnLogoForTeam(fav.teamName)||teamRow?.teamIconUrl||'';
   const lg=LEAGUES.find(l=>l.key===state.league)||LEAGUES[0];
   const info=favoriteMatchInfo();
@@ -1708,7 +1769,8 @@ function renderFixtures(){
     const aLogo=espnLogoForTeam(m.team2?.teamName)||m.team2?.teamIconUrl||'';
     const card=document.createElement('div');
     card.className='fixture-card';
-    card.innerHTML=`<div class="fixture-date">${esc(dateStr)} · Spieltag ${esc(m.group?.groupOrderID??'')}</div>
+    const mdText=state.fallbackMatches?'':` · Spieltag ${esc(m.group?.groupOrderID??'')}`;
+    card.innerHTML=`<div class="fixture-date">${esc(dateStr)}${mdText}</div>
       <div class="fixture-row"><img src="${esc(hLogo)}" alt="" loading="lazy"><span>${esc(m.team1?.shortName||m.team1?.teamName||'')}</span></div>
       <div class="fixture-vs">vs.</div>
       <div class="fixture-row"><img src="${esc(aLogo)}" alt="" loading="lazy"><span>${esc(m.team2?.shortName||m.team2?.teamName||'')}</span></div>
@@ -2074,27 +2136,40 @@ async function refresh(){
   const cachedTable=cacheGet(ckTable);
   const cachedMatches=cacheGet(ckMatches);
   const lgCfg=LEAGUES.find(l=>l.key===league);
+  state.fallbackTable=false;
+  state.fallbackMatches=false;
   try{
     const results=await Promise.allSettled([
       cachedTable?Promise.resolve(cachedTable):fetchJSON(`https://api.openligadb.de/getbltable/${apiKey}/${season}`),
       cachedMatches?Promise.resolve(cachedMatches):fetchJSON(`https://api.openligadb.de/getmatchdata/${apiKey}/${season}`),
-      lgCfg?.espn?fetchEspnTeamLogos(lgCfg.espn,season):Promise.resolve(null)
+      lgCfg?.espn?fetchEspnStandings(lgCfg.espn,season):Promise.resolve(null)
     ]);
+    const espnData=(results[2].status==='fulfilled'&&results[2].value)?results[2].value:{table:[],map:{}};
+    state.espnTeamLogos=espnData.map||{};
     if(results[0].status==='fulfilled'){
       state.table=results[0].value||[];
       if(!cachedTable) cacheSet(ckTable,state.table);
-    }else state.table=[];
+    }else{
+      state.table=(espnData.table||[]).slice();
+      state.fallbackTable=state.table.length>0;
+    }
     if(results[1].status==='fulfilled'){
       state.matches=results[1].value||[];
       if(!cachedMatches) cacheSet(ckMatches,state.matches);
+    }else if(lgCfg?.espn){
+      try{
+        state.matches=await fetchEspnFallbackMatches(lgCfg.espn);
+        state.fallbackMatches=state.matches.length>0;
+      }catch(e){ state.matches=[]; }
     }else state.matches=[];
-    state.espnTeamLogos=(results[2].status==='fulfilled'&&results[2].value)?results[2].value:{};
     state.matchdays=deriveMatchdays(state.matches);
     const cur=deriveCurrentMatchday(state.matches,state.matchdays);
     if(!state.matchday || !state.matchdays.includes(state.matchday)) state.matchday=cur;
     matchdaySpan.textContent=cur??'‑';
     totalMatchdaysSpan.textContent=state.matchdays.length||'‑';
-    if(results[0].status==='fulfilled'){
+    document.getElementById('fallbackNote').hidden=!(state.fallbackTable||state.fallbackMatches);
+    document.querySelector('#view-table .info').style.display=state.fallbackTable?'none':'';
+    if(state.table.length){
       loader.style.display='none';
       renderTable();
     }else{
