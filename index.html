@@ -206,6 +206,64 @@ img{max-width:100%;}
 .tc-score{font-size:1.2rem;font-weight:800;display:flex;gap:.12rem;flex:none;font-variant-numeric:tabular-nums;}
 .tc-kick{font-size:.9rem;font-weight:800;color:var(--accent);flex:none;}
 
+/* ---------- Search ---------- */
+.search-bar{display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem;padding:.5rem .75rem;background:var(--card-glass);border:1px solid var(--border);border-radius:16px;position:relative;}
+.search-bar svg{color:var(--muted);flex:none;}
+.search-input{flex:1;min-width:0;border:none;background:transparent;color:var(--text);font-size:.9rem;font-weight:600;outline:none;padding:.25rem 0;}
+.search-input::placeholder{color:var(--muted);font-weight:500;}
+.search-clear{border:none;background:var(--hover);color:var(--muted);width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:.85rem;line-height:1;display:none;align-items:center;justify-content:center;flex:none;}
+.search-clear.visible{display:flex;}
+.search-results{position:absolute;top:calc(100% + .4rem);left:0;right:0;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);z-index:40;max-height:320px;overflow-y:auto;display:none;}
+.search-results.open{display:block;}
+.search-result{display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;cursor:pointer;border-bottom:1px solid var(--border);transition:background .15s;}
+.search-result:last-child{border-bottom:none;}
+.search-result:hover,.search-result.highlight{background:var(--hover);}
+.search-result img{width:24px;height:24px;object-fit:contain;flex:none;}
+.search-result-text{flex:1;min-width:0;}
+.search-result-name{font-size:.88rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.search-result-sub{font-size:.72rem;color:var(--muted);}
+.search-result-kind{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--hover);padding:.2rem .45rem;border-radius:8px;flex:none;}
+.search-empty{padding:.9rem;text-align:center;color:var(--muted);font-size:.85rem;}
+
+/* ---------- Favorites ---------- */
+.fav-card{margin-bottom:.75rem;padding:.85rem .95rem;border-radius:20px;border:1px solid var(--border);background:var(--card);box-shadow:var(--shadow);display:none;}
+.fav-card.visible{display:block;}
+.fav-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.55rem;}
+.fav-title{display:flex;align-items:center;gap:.4rem;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.fav-title svg{color:#f59e0b;}
+.fav-remove{border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:.72rem;font-weight:700;padding:.2rem .4rem;border-radius:8px;}
+.fav-remove:hover{color:#ef4444;background:var(--hover);}
+.fav-main{display:flex;align-items:center;gap:.75rem;}
+.fav-logo{width:44px;height:44px;object-fit:contain;flex:none;}
+.fav-info{flex:1;min-width:0;}
+.fav-name{font-size:.95rem;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fav-sub{font-size:.74rem;color:var(--muted);margin-top:.1rem;}
+.fav-next{margin-top:.6rem;padding-top:.55rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:.55rem;font-size:.8rem;color:var(--text);cursor:pointer;}
+.fav-next img{width:22px;height:22px;object-fit:contain;flex:none;}
+.fav-next-info{flex:1;min-width:0;}
+.fav-next-label{font-size:.68rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+.fav-next-match{font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fav-next-score{font-weight:800;color:var(--accent);font-size:.88rem;flex:none;}
+.fav-next-score.live{color:#ef4444;}
+.fav-star{border:none;background:transparent;cursor:pointer;font-size:1rem;line-height:1;color:var(--muted);padding:.1rem .2rem;flex:none;}
+.fav-star.active{color:#f59e0b;}
+.fav-star:hover{transform:scale(1.15);}
+
+/* ---------- Upcoming fixtures ---------- */
+.fixtures{margin-bottom:.8rem;}
+.fixtures-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.5rem;}
+.fixtures-title{display:flex;align-items:center;gap:.4rem;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.fixtures-more{border:none;background:transparent;color:var(--accent);font-size:.75rem;font-weight:700;cursor:pointer;padding:.2rem .3rem;}
+.fixtures-list{display:flex;gap:.55rem;overflow-x:auto;padding-bottom:.2rem;-webkit-overflow-scrolling:touch;}
+.fixture-card{flex:none;width:190px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:.6rem .7rem;cursor:pointer;transition:transform .18s,border-color .18s;}
+.fixture-card:hover{transform:translateY(-2px);border-color:var(--accent);}
+.fixture-date{font-size:.66rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem;}
+.fixture-row{display:flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;color:var(--text);}
+.fixture-row img{width:20px;height:20px;object-fit:contain;flex:none;}
+.fixture-row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fixture-vs{font-size:.62rem;color:var(--muted);font-weight:700;margin:.15rem 0 .15rem .05rem;}
+.fixture-time{font-size:.7rem;color:var(--muted);font-weight:600;margin-top:.35rem;}
+
 /* ---------- Tabs ---------- */
 .tabs{display:flex;gap:.4rem;margin-bottom:.8rem;padding:.28rem;background:var(--card-glass);border:1px solid var(--border);border-radius:16px;width:fit-content;}
 .tab-btn{
@@ -257,6 +315,7 @@ tbody tr.champions:hover,tbody tr.europa:hover,tbody tr.conference:hover,tbody t
 .team-cell{display:flex;align-items:center;gap:.5rem;min-width:0;}
 .team-cell img{width:24px;height:24px;object-fit:contain;flex:none;}
 .team-cell span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.team-cell .fav-star{margin-left:auto;flex:none;}
 .num{text-align:right;font-variant-numeric:tabular-nums;}
 th.num{text-align:right;}
 .legend{margin-top:.8rem;padding:.9rem 1rem;background:var(--card);border-radius:16px;border:1px solid var(--border);}
@@ -478,6 +537,10 @@ th.num{text-align:right;}
   th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5),th:nth-child(6),td:nth-child(6){display:none;}
   thead th,tbody td{padding:.55rem .35rem;font-size:.82rem;}
   .team-cell img{width:21px;height:21px;}
+  .team-cell{gap:.35rem;}
+  .team-cell .fav-star{font-size:.85rem;padding:.05rem;}
+  .team-cell .fav-star:not(.active){display:none;}
+  .team-cell .fav-star.active{margin-left:auto;}
   .match-team span{font-size:.8rem;}
   .match-team img{width:21px;height:21px;}
   .tc-team span.name-full{display:none;}
@@ -569,6 +632,17 @@ th.num{text-align:right;}
     </div>
   </header>
 
+  <!-- SEARCH -->
+  <div class="search-bar" id="searchBar">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input class="search-input" id="searchInput" type="search" placeholder="Team oder Spieltag suchen …" autocomplete="off" aria-label="Suche">
+    <button class="search-clear" id="searchClear" type="button" aria-label="Suche löschen">×</button>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- FAVORITE -->
+  <section class="fav-card" id="favCard"></section>
+
   <!-- TODAY -->
   <section class="today-section" id="todaySection" hidden>
     <div class="today-head">
@@ -576,6 +650,18 @@ th.num{text-align:right;}
       <div class="today-count" id="todayCount"></div>
     </div>
     <div class="today-scroll" id="todayStrip"></div>
+  </section>
+
+  <!-- UPCOMING FIXTURES -->
+  <section class="fixtures" id="fixturesSection" hidden>
+    <div class="fixtures-head">
+      <div class="fixtures-title">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Nächste Partien
+      </div>
+      <button class="fixtures-more" id="fixturesMore" type="button">Alle Spieltage</button>
+    </div>
+    <div class="fixtures-list" id="fixturesList"></div>
   </section>
 
   <div class="tabs">
@@ -706,10 +792,18 @@ const mdDates = document.getElementById('mdDates');
 const matchesContainer = document.getElementById('matches-container');
 const detailPopup = document.getElementById('detailPopup');
 const detailHero = document.getElementById('detailHero');
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+const searchResults = document.getElementById('searchResults');
+const favCard = document.getElementById('favCard');
+const fixturesSection = document.getElementById('fixturesSection');
+const fixturesList = document.getElementById('fixturesList');
+const fixturesMore = document.getElementById('fixturesMore');
 
 const state = {
   league:'bl1', season:null, tab:'table', matchday:null, table:[], matches:[], matchdays:[], loading:false,
-  todayEvents:[], leagueLogos:{}, espnTeamLogos:{}, autoRefresh:true
+  todayEvents:[], leagueLogos:{}, espnTeamLogos:{}, autoRefresh:true,
+  favorite:null, searchQuery:''
 };
 let autoRefreshTimer = null;
 
@@ -972,6 +1066,7 @@ async function loadToday(){
   events.sort((a,b)=>new Date(a.date)-new Date(b.date));
   state.todayEvents=events;
   renderToday();
+  renderFavorite();
   updateLeagueButton();
   buildLeagueMenu();
 }
@@ -1037,8 +1132,9 @@ function renderTable(){
     if(z) tr.classList.add(z.cls);
     const logoUrl=espnLogoForTeam(team.teamName)||team.teamIconUrl;
     const logo=logoUrl?`<img src="${esc(logoUrl)}" alt="" loading="lazy">`:'';
+    const isFav=state.favorite && state.favorite.teamId===team.teamId;
     tr.innerHTML=`<td>${pos}</td>
-      <td class="team-cell">${logo}<span>${esc(team.teamName)}</span></td>
+      <td class="team-cell">${logo}<span>${esc(team.teamName)}</span><button class="fav-star${isFav?' active':''}" type="button" aria-label="Als Favorit setzen" title="Als Favorit setzen">${isFav?'★':'☆'}</button></td>
       <td class="num">${team.matches}</td>
       <td class="num">${team.won}</td>
       <td class="num">${team.draw}</td>
@@ -1047,6 +1143,11 @@ function renderTable(){
       <td class="num">${team.goalDiff>0?'+':''}${team.goalDiff}</td>
       <td class="num"><strong>${team.points}</strong></td>`;
     tr.addEventListener('click',()=>showTeamPopup(team,pos));
+    const star=tr.querySelector('.fav-star');
+    star.addEventListener('click',e=>{
+      e.stopPropagation();
+      if(state.favorite && state.favorite.teamId===team.teamId) clearFavorite(); else setFavorite(team);
+    });
     tbody.appendChild(tr);
   });
   renderLegend();
@@ -1423,6 +1524,200 @@ document.getElementById('tab-matches').addEventListener('click',()=>switchTab('m
     el.addEventListener('touchend',end,{passive:true});
   });
 })();
+
+// ---------- Favorites ----------
+const FAV_KEY='lbt:favorite';
+function loadFavorite(){
+  try{
+    const raw=localStorage.getItem(FAV_KEY);
+    if(!raw) return;
+    const f=JSON.parse(raw);
+    if(f && f.teamId && f.teamName) state.favorite=f;
+  }catch(e){}
+}
+function saveFavorite(){
+  try{
+    if(state.favorite) localStorage.setItem(FAV_KEY, JSON.stringify(state.favorite));
+    else localStorage.removeItem(FAV_KEY);
+  }catch(e){}
+}
+function setFavorite(team){
+  if(!team) return;
+  state.favorite={teamId:team.teamId, teamName:team.teamName, shortName:team.shortName||team.teamName};
+  saveFavorite();
+  renderFavorite();
+  renderTable();
+}
+function clearFavorite(){
+  state.favorite=null;
+  saveFavorite();
+  renderFavorite();
+  renderTable();
+}
+function favoriteMatchInfo(){
+  const fav=state.favorite;
+  if(!fav) return null;
+  const all=(state.matches||[]).filter(m=>m.team1?.teamId===fav.teamId || m.team2?.teamId===fav.teamId);
+  const nowTs=Date.now();
+  const upcoming=all.filter(m=>!m.matchIsFinished).sort((a,b)=>new Date(a.matchDateTime)-new Date(b.matchDateTime));
+  const espnInfo=espnTeamInfoForTeam(fav.teamName);
+  const espnId=espnInfo?.id ? String(espnInfo.id) : null;
+  const liveEv=espnId ? state.todayEvents.find(e=>{
+    const c=espnCompetitors(e);
+    return c.home?.team?.id===espnId || c.away?.team?.id===espnId;
+  }) : null;
+  let nextMatch=upcoming.find(m=>new Date(m.matchDateTime).getTime()>=nowTs) || upcoming[0];
+  if(liveEv){
+    const c=espnCompetitors(liveEv);
+    const isHome=c.home?.team?.id===espnId;
+    return {live:true, opp:isHome?c.away?.team:c.home?.team, hs:c.home?.score, as:c.away?.score, isHome, ev:liveEv};
+  }
+  if(nextMatch){
+    const isHome=nextMatch.team1?.teamId===fav.teamId;
+    const opp=isHome?nextMatch.team2:nextMatch.team1;
+    return {live:false, nextMatch, opp, isHome};
+  }
+  return null;
+}
+function renderFavorite(){
+  const fav=state.favorite;
+  if(!fav){ favCard.classList.remove('visible'); favCard.innerHTML=''; return; }
+  favCard.classList.add('visible');
+  const teamRow=(state.table||[]).find(t=>t.teamId===fav.teamId);
+  const logo=espnLogoForTeam(fav.teamName)||teamRow?.teamIconUrl||'';
+  const lg=LEAGUES.find(l=>l.key===state.league)||LEAGUES[0];
+  const info=favoriteMatchInfo();
+  let nextHtml='';
+  if(info){
+    if(info.live){
+      const oppLogo=espnLogoForTeam(info.opp?.displayName||info.opp?.shortDisplayName||'')||'';
+      const oppName=info.opp?.shortDisplayName||info.opp?.displayName||'';
+      nextHtml=`<div class="fav-next" data-fav-live="1"><img src="${esc(oppLogo)}" alt="" loading="lazy"><div class="fav-next-info"><div class="fav-next-label">Live · ${info.isHome?'Heim':'Auswärts'}</div><div class="fav-next-match">vs. ${esc(oppName)}</div></div><span class="fav-next-score live">${esc(info.hs)}:${esc(info.as)}</span></div>`;
+    }else{
+      const oppLogo=espnLogoForTeam(info.opp?.teamName)||info.opp?.teamIconUrl||'';
+      const oppName=info.opp?.shortName||info.opp?.teamName||'';
+      const dt=new Date(info.nextMatch.matchDateTime);
+      const dateStr=dt.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
+      const timeStr=dt.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+      nextHtml=`<div class="fav-next" data-fav-match="${info.nextMatch.matchID}"><img src="${esc(oppLogo)}" alt="" loading="lazy"><div class="fav-next-info"><div class="fav-next-label">Nächstes Spiel · ${info.isHome?'Heim':'Auswärts'}</div><div class="fav-next-match">vs. ${esc(oppName)}</div></div><span class="fav-next-score">${esc(dateStr)} ${esc(timeStr)}</span></div>`;
+    }
+  }else{
+    nextHtml='<div class="fav-next"><div class="fav-next-info"><div class="fav-next-label">Keine weiteren Partien</div></div></div>';
+  }
+  favCard.innerHTML=`<div class="fav-head">
+      <div class="fav-title"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.77 5.82 22 7 14.14l-5-4.87 6.91-1.01z"/></svg> Mein Team · ${esc(lg.label)}</div>
+      <button class="fav-remove" id="favRemove" type="button">Entfernen</button>
+    </div>
+    <div class="fav-main">
+      <img class="fav-logo" src="${esc(logo)}" alt="" loading="lazy">
+      <div class="fav-info">
+        <div class="fav-name">${esc(fav.shortName||fav.teamName)}</div>
+        <div class="fav-sub">${teamRow?`Platz ${state.table.indexOf(teamRow)+1} · ${teamRow.points} Punkte`:'Favorit gespeichert'}</div>
+      </div>
+    </div>
+    ${nextHtml}`;
+  favCard.querySelector('#favRemove').addEventListener('click',clearFavorite);
+  const liveEl=favCard.querySelector('[data-fav-live]');
+  if(liveEl) liveEl.addEventListener('click',()=>{ if(info?.ev) openEspnDetail(info.ev); });
+  const matchEl=favCard.querySelector('[data-fav-match]');
+  if(matchEl) matchEl.addEventListener('click',()=>{
+    const m=(state.matches||[]).find(x=>String(x.matchID)===matchEl.dataset.favMatch);
+    if(m) openMatchDetail(m);
+  });
+}
+
+// ---------- Search ----------
+function normalizeSearch(s){
+  return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').trim();
+}
+function renderSearchResults(){
+  const q=normalizeSearch(state.searchQuery);
+  searchResults.innerHTML='';
+  if(!q){ searchResults.classList.remove('open'); searchClear.classList.remove('visible'); return; }
+  searchClear.classList.add('visible');
+  const hits=[];
+  (state.table||[]).forEach((team,i)=>{
+    const name=normalizeSearch(team.teamName);
+    const short=normalizeSearch(team.shortName||'');
+    if(name.includes(q) || short.includes(q)){
+      hits.push({kind:'team', label:team.teamName, sub:`Platz ${i+1} · ${team.points} Punkte`, logo:espnLogoForTeam(team.teamName)||team.teamIconUrl||'', team});
+    }
+  });
+  const mdMatch=q.match(/^(?:spieltag\s*)?(\d{1,2})$/);
+  if(mdMatch){
+    const md=parseInt(mdMatch[1],10);
+    if(state.matchdays.includes(md)){
+      hits.push({kind:'matchday', label:`Spieltag ${md}`, sub:'Zu den Partien springen', logo:'', md});
+    }
+  }
+  if(!hits.length){
+    searchResults.innerHTML='<div class="search-empty">Keine Treffer für „'+esc(state.searchQuery)+'“</div>';
+    searchResults.classList.add('open');
+    return;
+  }
+  hits.slice(0,8).forEach(h=>{
+    const row=document.createElement('div');
+    row.className='search-result';
+    row.innerHTML=`${h.logo?`<img src="${esc(h.logo)}" alt="" loading="lazy">`:''}<div class="search-result-text"><div class="search-result-name">${esc(h.label)}</div><div class="search-result-sub">${esc(h.sub)}</div></div><span class="search-result-kind">${h.kind==='team'?'Team':'Spieltag'}</span>`;
+    row.addEventListener('click',()=>{
+      searchResults.classList.remove('open');
+      searchInput.value=''; searchClear.classList.remove('visible'); state.searchQuery='';
+      if(h.kind==='team'){
+        const pos=(state.table||[]).indexOf(h.team)+1;
+        showTeamPopup(h.team,pos);
+      }else{
+        state.matchday=h.md;
+        switchTab('matches');
+        renderMatches();
+        writeHash();
+      }
+    });
+    searchResults.appendChild(row);
+  });
+  searchResults.classList.add('open');
+}
+searchInput.addEventListener('input',()=>{
+  state.searchQuery=searchInput.value;
+  renderSearchResults();
+});
+searchInput.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ searchInput.value=''; state.searchQuery=''; renderSearchResults(); searchInput.blur(); }
+});
+searchClear.addEventListener('click',()=>{
+  searchInput.value=''; state.searchQuery=''; renderSearchResults(); searchInput.focus();
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#searchBar')) searchResults.classList.remove('open');
+});
+
+// ---------- Upcoming fixtures ----------
+function renderFixtures(){
+  const nowTs=Date.now();
+  const upcoming=(state.matches||[])
+    .filter(m=>!m.matchIsFinished && new Date(m.matchDateTime).getTime()>=nowTs)
+    .sort((a,b)=>new Date(a.matchDateTime)-new Date(b.matchDateTime))
+    .slice(0,8);
+  if(!upcoming.length){ fixturesSection.hidden=true; fixturesList.innerHTML=''; return; }
+  fixturesSection.hidden=false;
+  fixturesList.innerHTML='';
+  upcoming.forEach(m=>{
+    const dt=new Date(m.matchDateTime);
+    const dateStr=dt.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
+    const timeStr=dt.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+    const hLogo=espnLogoForTeam(m.team1?.teamName)||m.team1?.teamIconUrl||'';
+    const aLogo=espnLogoForTeam(m.team2?.teamName)||m.team2?.teamIconUrl||'';
+    const card=document.createElement('div');
+    card.className='fixture-card';
+    card.innerHTML=`<div class="fixture-date">${esc(dateStr)} · Spieltag ${esc(m.group?.groupOrderID??'')}</div>
+      <div class="fixture-row"><img src="${esc(hLogo)}" alt="" loading="lazy"><span>${esc(m.team1?.shortName||m.team1?.teamName||'')}</span></div>
+      <div class="fixture-vs">vs.</div>
+      <div class="fixture-row"><img src="${esc(aLogo)}" alt="" loading="lazy"><span>${esc(m.team2?.shortName||m.team2?.teamName||'')}</span></div>
+      <div class="fixture-time">${esc(timeStr)} Uhr</div>`;
+    card.addEventListener('click',()=>openMatchDetail(m));
+    fixturesList.appendChild(card);
+  });
+}
+fixturesMore.addEventListener('click',()=>switchTab('matches'));
 
 // ---------- Detail popup ----------
 function setDetailTab(name){
@@ -1805,6 +2100,8 @@ async function refresh(){
     }else{
       loader.innerHTML='❌ Tabelle konnte nicht geladen werden.';
     }
+    renderFavorite();
+    renderFixtures();
     if(state.tab==='matches') renderMatches();
     else updateMdNav();
     writeHash();
@@ -1844,6 +2141,7 @@ refreshBtn.addEventListener('click',()=>{
 
 // ---------- Init ----------
 readHash();
+loadFavorite();
 updateLeagueButton();
 buildLeagueMenu();
 switchTab(state.tab);
